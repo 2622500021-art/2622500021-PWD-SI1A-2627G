@@ -1,5 +1,4 @@
 <?php
-// Halaman Registrasi - Liris Mart
 $pesan = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $nama = htmlspecialchars($_POST['nama']);
@@ -30,11 +29,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <nav>
             <h3>Menu</h3>
             <ul>
-                <li><a href="index.html">Beranda</a></li>
-                <li><a href="profil.toko.php">Profil Toko</a></li>
-                <li><a href="Registrasi.php" class="aktif">Registrasi</a></li>
-                <li><a href="Daftar-Produk.php">Daftar Produk</a></li>
-                <li><a href="Kontak.php">Kontak</a></li>
+                <li><a href="#index.html">Beranda</a></li>
+                <li><a href="#profil.toko.php">Profil Toko</a></li>
+                <li><a href="#Registrasi.php" class="aktif">Registrasi</a></li>
+                <li><a href="#Daftar-Produk.php">Daftar Produk</a></li>
+                <li><a href="#Kontak.php">Kontak</a></li>
             </ul>
         </nav>
 
