@@ -200,3 +200,28 @@ button:hover {
   text-align: center;
   margin-top: 15px;
 }
+
+.kontak-list {
+  margin-top: 25px;
+}
+
+.kontak-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.kontak-item:hover {
+  background-color: #f9f9f9;
+}
+
+.kontak-item .label {
+  font-weight: bold;
+  font-size: 16px;
+  color: #2d5016;
+  margin-bottom: 4px;
+}
+
+.kontak-item .isi {
+  color: #555;
+}
