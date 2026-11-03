@@ -5,9 +5,7 @@ window.onload = function () {
 const menuLinks = document.querySelectorAll("nav a");
 menuLinks.forEach((link) => {
   link.addEventListener("click", function () {
-    // Hapus kelas aktif dari semua menu
     menuLinks.forEach((item) => item.classList.remove("aktif"));
-    // Tambahkan kelas aktif ke menu yang diklik
     this.classList.add("aktif");
   });
 });

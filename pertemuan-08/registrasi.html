@@ -30,10 +30,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <h3>Menu</h3>
             <ul>
                 <li><a href="index.html">Beranda</a></li>
-                <li><a href="profil.toko.php">Profil Toko</a></li>
-                <li><a href="registrasi.php" class="aktif">Registrasi</a></li>
-                <li><a href="Daftar-Produk.php">Daftar Produk</a></li>
-                <li><a href="Kontak.php">Kontak</a></li>
+                <li><a href="profil.toko.html">Profil Toko</a></li>
+                <li><a href="registrasi.html" class="aktif">Registrasi</a></li>
+                <li><a href="Daftar-Produk.html">Daftar Produk</a></li>
+                <li><a href="Kontak.html">Kontak</a></li>
             </ul>
         </nav>
 s
@@ -44,7 +44,7 @@ s
             <div class="form-container">
                 <?php echo $pesan; ?>
                 
-                <form method="POST" action="Registrasi.php">
+                <form method="POST" action="registrasi.html">
                     <div class="form-group">
                         <label for="nama">Nama Lengkap</label>
                         <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
