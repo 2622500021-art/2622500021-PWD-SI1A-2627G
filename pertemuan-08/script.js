@@ -2,7 +2,6 @@ window.onload = function () {
   console.log("Selamat datang di Liris Mart!");
 };
 
-// Efek menu aktif
 const menuLinks = document.querySelectorAll("nav a");
 menuLinks.forEach((link) => {
   link.addEventListener("click", function () {
@@ -13,7 +12,6 @@ menuLinks.forEach((link) => {
   });
 });
 
-// Pesan konfirmasi saat formulir dikirim
 const form = document.querySelector("form");
 if (form) {
   form.addEventListener("submit", function (e) {
@@ -23,7 +21,6 @@ if (form) {
   });
 }
 
-// Tombol kembali ke atas
 const btnAtas = document.createElement("button");
 btnAtas.textContent = "↑";
 btnAtas.style.cssText =

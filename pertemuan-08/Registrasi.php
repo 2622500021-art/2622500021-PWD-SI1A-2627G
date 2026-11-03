@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <li><a href="Kontak.php">Kontak</a></li>
             </ul>
         </nav>
-
+s
         <main>
             <h2>Formulir Registrasi Anggota</h2>
             <p>Silakan isi data di bawah ini untuk menjadi anggota Liris Mart. Dapatkan promo khusus anggota!</p>
