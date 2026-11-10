@@ -18,11 +18,11 @@
       <nav>
         <h3>Menu</h3>
         <ul>
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="profil.toko.html" class="aktif">Profil Toko</a></li>
-          <li><a href="registrasi.html">Registrasi</a></li>
-          <li><a href="Daftar Produk.html">Daftar Produk</a></li>
-          <li><a href="kontak.html">Kontak</a></li>
+          <li><a href="index.php">Beranda</a></li>
+          <li><a href="profil.toko.php" class="aktif">Profil Toko</a></li>
+          <li><a href="registrasi.php">Registrasi</a></li>
+          <li><a href="Daftar-Produk.php">Daftar Produk</a></li>
+          <li><a href="Kontak.php">Kontak</a></li>
         </ul>
       </nav>
       <main>

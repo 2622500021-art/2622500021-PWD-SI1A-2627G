@@ -1,49 +1,12 @@
 <?php
-$nama = "";
-$email = "";
-$wa = "";
-$alamat = "";
-$sudahKirim = false;
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nama = trim($_POST['nama'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $wa = trim($_POST['wa'] ?? '');
-    $alamat = trim($_POST['alamat'] ?? '');
-    $sudahKirim = true;
+$pesan = "";
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $nama = htmlspecialchars($_POST['nama']);
+    $email = htmlspecialchars($_POST['email']);
+    $telepon = htmlspecialchars($_POST['telepon']);
+    
 }
 ?>
-
-<!-- FORM-NYA -->
-<form action="" method="post">
-  <label>Nama Lengkap</label>
-  <input
-    type="text"
-    name="nama"
-    placeholder="Masukkan nama lengkap Anda"
-    required
-  />
-
-  <label>Alamat Email</label>
-  <input type="email" name="email" placeholder="contoh@email.com" required />
-
-  <label>Nomor WhatsApp / Telepon</label>
-  <input type="text" name="wa" placeholder="08xx-xxxx-xxxx" required />
-
-  <label>Alamat Lengkap</label>
-  <textarea name="alamat" placeholder="Masukkan alamat lengkap..."></textarea>
-
-  <button type="submit">Daftar</button>
-</form>
-
-<!-- TAMPILAN DATA YANG DIINPUT -->
-<?php if ($sudahKirim): ?>
-<h3>Data Anggota yang Diterima:</h3>
-<p>Nama: <?= htmlspecialchars($nama) ?></p>
-<p>Email: <?= htmlspecialchars($email) ?></p>
-<p>WA: <?= htmlspecialchars($wa) ?></p>
-<p>Alamat: <?= htmlspecialchars($alamat) ?></p>
-<?php endif; ?>
 <!doctype html>
 <html lang="id">
   <head>
@@ -65,11 +28,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <nav>
         <h3>Menu</h3>
         <ul>
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="profil.toko.html">Profil Toko</a></li>
-          <li><a href="registrasi.html" class="aktif">Registrasi</a></li>
-          <li><a href="Daftar-Produk.html">Daftar Produk</a></li>
-          <li><a href="Kontak.html">Kontak</a></li>
+          <li><a href="index.php">Beranda</a></li>
+          <li><a href="profil.toko.php">Profil Toko</a></li>
+          <li><a href="registrasi.php" class="aktif">Registrasi</a></li>
+          <li><a href="Daftar-Produk.php">Daftar Produk</a></li>
+          <li><a href="Kontak.php">Kontak</a></li>
         </ul>
       </nav>
       s

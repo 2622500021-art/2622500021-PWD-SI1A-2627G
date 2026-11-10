@@ -1,13 +1,3 @@
-<?php
-  // Pertemuan-08/index.php
-  $nim = "2622500021";
-  $nama = "Liristiari";
-  $jurusan = "Sistem Informasi";
-  $semester = 1;
-  $TahunAjaran = "2025/2026";
-  $mataKuliah = "Pemrograman Web Dasar";
-
-
 <!doctype html>
 <html lang="id">
   <head>
