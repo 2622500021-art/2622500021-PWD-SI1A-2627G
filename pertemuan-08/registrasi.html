@@ -1,0 +1,31 @@
+<?php
+// Ambil data dari formulir
+$nama_lengkap = isset($_POST['nama_lengkap']) ? htmlspecialchars($_POST['nama_lengkap']) : '';
+$email = isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '';
+$telepon = isset($_POST['telepon']) ? htmlspecialchars($_POST['telepon']) : '';
+$alamat = isset($_POST['alamat']) ? htmlspecialchars($_POST['alamat']) : '';
+?>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Berhasil Dikirim</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h2>✅ Data Pendaftaran Anggota Liris Mart</h2>
+    </header>
+    <main style="padding: 20px">
+      <p><strong>Nama Lengkap:</strong> <?= $nama_lengkap ?></p>
+      <p><strong>Email:</strong> <?= $email ?></p>
+      <p><strong>Nomor WA/Telepon:</strong> <?= $telepon ?></p>
+      <p><strong>Alamat Lengkap:</strong> <?= $alamat ?></p>
+
+      <br />
+      <p>Terima kasih telah mendaftar menjadi anggota Liris Mart! 🎉</p>
+      <a href="registrasi.html">← Kembali ke Formulir</a>
+    </main>
+  </body>
+</html>

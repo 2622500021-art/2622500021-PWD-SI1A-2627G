@@ -1,28 +1,18 @@
 <?php
 session_start();
 
-// P7: Penggunaan POST
-$nim = trim($_POST['nim'] ?? '') ?: "2622500021";
-$namaMahasiswa = trim($_POST['nama_mahasiswa'] ?? '') ?: "Liristiari";
-$programStudi = trim($_POST['program_studi'] ?? '') ?: "SI";
-$tahunAkademik = trim($_POST['tahun_akademik'] ?? '') ?: "2026/2027";
-$semester = trim($_POST['semester'] ?? '') ?: 1;
-$asalDaerah = trim($_POST['asal_daerah'] ?? '') ?: "Mentok, Bangka Barat";
-$ipk = trim($_POST['ipk'] ?? '') ?: 0.00;
-$statusAktif = isset($_POST['status_aktif']) && trim($_POST['status_aktif']) === 'on' ? true : false;
-$catatanTambahan = trim($_POST['catatan_tambahan'] ?? '') ?: null;
+// P7: penggunaan POST
+$nama trim((string) ($_POST['nama'] ?? ''));
+$email = trim((string) ($_POST['email'] ?? ''));
+$semesterForm = trim((string) ($_POST['semester'] ?? ''));
+$jenisPesan = trim((string) ($_POST['jenis_pesan'] ?? ''));
+$prodi trim((string) ($_POST['prodi'] ?? ''));
+$pesan = trim((string) ($_POST['pesan'] ?? ''));
+$tanggal trim((string) ($_POST['tanggal'] ?? ''));
+$minat $_POST['minat'] ?? [];
 
 $pesanKesalahan = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nama = trim($_POST['nama'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $semesterForm = trim($_POST['semester'] ?? '');
-    $tanggal = trim($_POST['tanggal'] ?? '');
-    $jenisPesan = trim($_POST['jenis_pesan'] ?? '');
-    $prodi = trim($_POST['prodi'] ?? '');
-    $minat = $_POST['minat'] ?? [];
-    $pesan = trim($_POST['pesan'] ?? '');
-
     if ($nama === '') {
         $pesanKesalahan .= 'Nama Lengkap wajib diisi. ';
     }
@@ -49,8 +39,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($semesterForm !== '') {
-        $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
-        if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
+        $semesterValid = filter_var(
+            $semesterForm, FILTER_VALIDATE_INT
+            );
+
+        if ($semesterValid === false || 
+        $semesterValid < 1 ||
+         $semesterValid > 14
+         ) {
             $pesanKesalahan .= 'Semester harus berupa bilangan bulat antara 1-14. ';
         }
     }
@@ -70,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $minatDiizinkan = ['HTML', 'CSS'];
+
     if (!is_array($minat)) {
         $pesanKesalahan .= 'Format pilihan topik tidak valid. ';
     } else {
@@ -80,11 +77,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
+}
 
     // P6: PHP dasar dan pemrograman sisi peladen
     // Bagian 1: Variabel dan konstanta
-    define('NAMA_MATA_KULIAH', "Pemrograman Web Dasar");
-
     $nim = "2622500021";
     $namaMahasiswa = "Liristiari";
     $programStudi = "SI";
@@ -94,13 +90,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $statusAktif = true;
     $catatanTambahan = null;
 
+    const NAMA_MATA_KULIAH = "Pemrograman Web Dasar"
+    const PROFIL_GITHUB = "Satpamal";
+
     // Bagian 2: Operator
     $batasSemester = 8;
     $sisaSemester = $batasSemester - $semester;
     $semesterValid = $semester >= 1 && $semester <= $batasSemester;
-    $statusSemester = ($semesterValid && $statusAktif)
-        ? "Sesuai rentang"
-        : "Perlu diperiksa";
+    $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
 
     // Bagian 3: Percabangan if-elseif-else
     if ($semester < 3) {
@@ -111,12 +108,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $keteranganSemester = "Semester akhir";
     }
 
-    // Bagian 4: Nama program studi dengan operator ternary
-    $namaProdi = ($programStudi == "SI")
-        ? "Sistem Informasi"
-        : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
+    $namaProdi = (programStudi == "SI") ? "Sistem Informasi" : ($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
 
-    // Bagian 5: Percabangan switch-case-default
+    // Bagian 4: Percabangan switch-case-default
     switch ($programStudi) {
         case "SI":
             $fokusProgramStudi = "Sistem informasi dan proses bisnis";
@@ -128,76 +122,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $fokusProgramStudi = "Belum ditentukan";
     }
 
-    // Simpan ke sesi dan redirect
-    $_SESSION['pesanKesalahan'] = $pesanKesalahan;
-    $_SESSION['nama'] = $nama;
-    $_SESSION['email'] = $email;
-    $_SESSION['semester'] = $semesterForm;
-    $_SESSION['tanggal'] = $tanggal;
-    $_SESSION['jenis_pesan'] = $jenisPesan;
-    $_SESSION['prodi'] = $prodi;
-    $_SESSION['minat'] = $minat;
-    $_SESSION['pesan'] = $pesan;
-    header('Location: index.php');
-    exit;
-}
+// P7
 
-// Ambil dari sesi
-$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $_SESSION['pesanKesalahan'] = $pesanKesalahan;
+
+        $_SESSION['nama'] = $nama;
+        $_SESSION['email'] = $email;
+        $_SESSION['semester'] = $semesterForm;
+        $_SESSION['tanggal'] = $tanggal;
+        $_SESSION['jenis_pesan'] = $jenisPesan;
+        $_SESSION['prodi'] = $prodi;
+        $_SESSION['minat'] = $minat;
+        $_SESSION['pesan'] = $pesan;
+
+        header('Location: index.php');
+        exit;
+    }
+
+$pesankesalahan = $_SESSION['pesankesalahan'] ?? '';
 $nama = $_SESSION['nama'] ?? '';
 $email = $_SESSION['email'] ?? '';
 $semesterForm = $_SESSION['semester'] ?? '';
 $tanggal = $_SESSION['tanggal'] ?? date("Y-m-d");
 $jenisPesan = $_SESSION['jenis_pesan'] ?? '';
 $prodi = $_SESSION['prodi'] ?? '';
-$minat = $_SESSION['minat'] ?? [];
+$minat = $_SESSION['minat'] ?? ;
 $pesan = $_SESSION['pesan'] ?? '';
-
-// Data Profil Mahasiswa
-define('PROFIL_GITHUB', 'namamu');
-$nim = "2622500021";
-$namaMahasiswa = "Liristiari";
-$programStudi = "SI";
-$tahunAkademik = "2026/2027";
-$semester = 4;
-$asalDaerah = "Mentok, Bangka Barat";
-$ipk = 3.75;
-$statusAktif = true;
-$catatanTambahan = null;
-
-$batasSemester = 8;
-$sisaSemester = $batasSemester - $semester;
-$semesterValid = $semester >= 1 && $semester <= $batasSemester;
-$statusSemester = ($semesterValid && $statusAktif)
-    ? "Sesuai rentang"
-    : "Perlu diperiksa";
-
-if ($semester < 3) {
-    $keteranganSemester = "Semester awal";
-} elseif ($semester <= 6) {
-    $keteranganSemester = "Semester menengah";
-} else {
-    $keteranganSemester = "Semester akhir";
-}
-
-$namaProdi = ($programStudi == "SI")
-    ? "Sistem Informasi"
-    : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
-
-switch ($programStudi) {
-    case "SI":
-        $fokusProgramStudi = "Sistem informasi dan proses bisnis";
-        break;
-    case "TI":
-        $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
-        break;
-    default:
-        $fokusProgramStudi = "Belum ditentukan";
-}
-
-$teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
 ?>
-
 <!doctype html>
 <html lang="id">
 <head>
@@ -206,6 +158,7 @@ $teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
     <title>Profil Mahasiswa</title>
     <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
     <header>
         <div class="header-top">
@@ -233,7 +186,7 @@ $teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
         <section id="home">
             <h2>Halo! Selamat Datang 😊</h2>
             <p>
-                Hai teman-teman, perkenalkan nama saya <strong><?= $namaMahasiswa ?></strong>.
+                Hai teman-teman, perkenalkan nama saya <strong><?php= $namaMahasiswa ?></strong>.
                 Asal daerah saya adalah kecamatan <i>Mentok</i> Kabupaten <i>Bangka Barat</i>.
             </p>
             <div class="bingkai-foto">
@@ -246,29 +199,17 @@ $teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
 
         <section id="about">
             <h2>TENTANG SAYA</h2>
-            <article>
-                <h3>Profil Singkat</h3>
-                <p>Sisa semester hingga batas: <?= $sisaSemester ?></p>
-                <p>Pemeriksaan rentang semester: <?= $statusSemester ?></p>
-                <p>Semester: <?= $semester ?> (<?= $keteranganSemester ?>)</p>
-                <p>Program Studi: <?= $namaProdi ?> (<?= $programStudi ?>)</p>
-                <p>Status mahasiswa: <?= $teksStatus ?></p>
-                <p>Fokus program studi: <?= $fokusProgramStudi ?></p>
-                <p>IPK: <?= number_format($ipk, 2, ',', '.') ?></p>
-                <p>
-                    Catatan tambahan:
-                    <?= $catatanTambahan === null ? "Belum ada" : $catatanTambahan ?>
-                </p>
+<article>
 
-                <h3>Nama Lengkap</h3>
-                <p><?= $namaMahasiswa ?></p>
-                <h3>NIM</h3>
-                <p><?= $nim ?></p>
-                <h3>Asal Daerah</h3>
-                <p><?= $asalDaerah ?></p>
-                <h3>Jurusan</h3>
-                <p><?= $namaProdi ?></p>
-
+<h3>Profil Singkat</h3>
+<p>Program Studi: <?php echo $nama Prodi "("$programStudi")"; ?></p>
+<p>Fokus program studi: <?php echo $fokus ProgramStudi; ?></p>
+<p>Status mahasiswa: <?php echo $statusAktif? "Aktif" "Tidak aktif"; ?></p>
+<p>Semester: <?php echo $semester "("$keterangan Semester ")"; ?></p>
+<p>Sisa semester hingga batas: <?php echo $sisaSemester; ?></p>
+<p>Pemeriksaan rentang semester: <?php echo $status Semester; ?></p>
+<p>IPK: <?php echo number_format($ipk, 2, '', ''); ?></p>
+<p>Catatan tambahan: <?php echo $catatanTambahan === null ? "Belum ada" : $catatanTambahan; ?></p>
                 <h3>Target Belajar (Perulangan for)</h3>
                 <ol>
                     <?php
@@ -309,7 +250,7 @@ $teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
                     $nomorSemester = 1;
                     while ($nomorSemester <= 3) {
                         echo "<li>Semester " . $nomorSemester . "</li>";
-                        $nomorSemester++;
+                        $nomorSemester++;//Operator Penugasan
                     }
                     ?>
                 </ol>
@@ -318,16 +259,8 @@ $teksStatus = $statusAktif ? "Aktif" : "Tidak aktif";
 
         <section id="contact">
             <h2>KONTAK</h2>
-            <?php if ($pesanKesalahan !== ''): ?>
-                <p class="form-feedback-error">
-                    <?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8') ?>
-                </p>
-                <?php unset($_SESSION['pesanKesalahan']); ?>
-            <?php endif; ?>
-
-            <p>Wa/Telepon: 085758802612</p>
-            <p>Email: 2622500021@mahasiswa.atmaluhur.ac.id</p>
             <p>
+            <a target="blank" href="https://github.com/<? PROFIL_GITHUB ?>">profil GitHub saya</a>.
                 Kunjungi
                 <a target="_blank" rel="noopener noreferrer"
                    href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
