@@ -1,4 +1,7 @@
 <?php
+// Mencegah error "Undefined variable" pada fungsi in_array()
+$minat = isset($_POST['minat']) ? $_POST['minat'] : [];
+$error = ""; // Variabel untuk menampung pesan error jika ada
 session_start();
 
 // P7: penggunaan POST
@@ -142,6 +145,21 @@ $jenisPesan = $_SESSION['jenis_pesan'] ?? '';
 $prodi = $_SESSION['prodi'] ?? '';
 $minat = $_SESSION['minat'] ?? [];
 $pesan = $_SESSION['pesan'] ?? '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Validasi apakah minimal satu checkbox pada 'minat' dipilih
+    if (!isset($_POST['minat']) || empty($_POST['minat'])) {
+        $error = "Pilih minimal satu topik yang diminati.";
+    } else {
+        $minat = $_POST['minat']; 
+        
+        // TODO: Lanjutkan proses simpan ke database di sini
+        // Contoh: mysqli_query($koneksi, "INSERT INTO ...");
+        
+        // Jika berhasil, Anda bisa mengalihkan halaman atau menampilkan pesan sukses
+    }
+}
+
 ?>
 <!doctype html>
 <html lang="id">
@@ -153,7 +171,48 @@ $pesan = $_SESSION['pesan'] ?? '';
 </head>
 
 <body>
-    <header>
+     <!-- Tampilkan pesan error di bawah atau di atas form jika validasi gagal -->
+    <?php if (!empty($error)): ?>
+        <div style="color: red; margin-bottom: 10px;"><?php echo $error; ?></div>
+    <?php endif; ?>
+
+    <!-- Form HTML Anda -->
+    <form id="contactForm" action="index.php" method="post">
+        
+        <fieldset class="form-group">
+            <legend>Topik yang Diminati</legend>
+            
+            <input 
+                type="checkbox" 
+                id="minat-html" 
+                name="minat[]" 
+                value="HTML"
+                <?= in_array('HTML', $minat) ? 'checked' : '' ?> />
+            <label for="minat-html">HTML</label>
+
+            <input 
+                type="checkbox" 
+                id="minat-css" 
+                name="minat[]" 
+                value="CSS"
+                <?= in_array('CSS', $minat) ? 'checked' : '' ?> />
+            <label for="minat-css">CSS</label>
+            
+        </fieldset>
+
+        <!-- Pesan error teks kecil seperti di gambar Anda bisa ditaruh di sini -->
+        <?php if (!empty($error)): ?>
+            <span style="color: red; font-size: 12px;"><?php echo $error; ?></span><br>
+        <?php endif; ?>
+
+        <button type="submit" name="kirim">Kirim</button>
+        <button type="reset">Batal</button>
+
+    </form>
+
+</body>
+</html>
+<header>
         <div class="header-top">
             <h1>PROFIL SAYA</h1>
             <button
