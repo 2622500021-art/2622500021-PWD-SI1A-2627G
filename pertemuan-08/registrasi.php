@@ -1,10 +1,18 @@
 <?php
+// Inisialisasi variabel
 $pesan = "";
+$nama = $email = $telepon = $alamat = "";
+
+// Memproses data jika form dikirim
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nama = htmlspecialchars($_POST['nama']);
-    $email = htmlspecialchars($_POST['email']);
-    $telepon = htmlspecialchars($_POST['telepon']);
+    // Ambil dan amankan data dari formulir
+    $nama = htmlspecialchars(trim($_POST['nama']));
+    $email = htmlspecialchars(trim($_POST['email']));
+    $telepon = htmlspecialchars(trim($_POST['telepon']));
+    $alamat = htmlspecialchars(trim($_POST['alamat']));
     
+    // Tampilkan pesan berhasil
+    $pesan = "<p class='sukses'>✅ Terima kasih <strong>$nama</strong>! Pendaftaran berhasil.</p>";
 }
 ?>
 <!doctype html>
@@ -14,6 +22,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrasi - Liris Mart</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .sukses { color: green; font-weight: bold; }
+      .data-hasil { background: #f9f9f9; padding: 15px; margin-top: 20px; border-radius: 5px; }
+    </style>
   </head>
   <body>
     <header>
@@ -35,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <li><a href="Kontak.php">Kontak</a></li>
         </ul>
       </nav>
-      s
+
       <main>
         <h2>Formulir Registrasi Anggota</h2>
         <p>
@@ -44,9 +56,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </p>
 
         <div class="form-container">
+          <!-- Pesan Berhasil -->
           <?php echo $pesan; ?>
 
-          <form method="POST" action="registrasi.html">
+          <form method="POST" action="registrasi.php">
             <div class="form-group">
               <label for="nama">Nama Lengkap</label>
               <input
@@ -93,6 +106,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <button type="submit">Kirim Pendaftaran</button>
           </form>
+
+          <!-- 📋 BAGIAN TAMBAHAN: Tampilkan Data yang Dikirim -->
+          <?php if ($_SERVER["REQUEST_METHOD"] == "POST" && !empty($nama)): ?>
+            <div class="data-hasil">
+              <h3>📋 Data yang Anda Kirim:</h3>
+              <p><strong>Nama:</strong> <?php echo $nama; ?></p>
+              <p><strong>Email:</strong> <?php echo $email; ?></p>
+              <p><strong>Nomor Telepon:</strong> <?php echo $telepon; ?></p>
+              <p><strong>Alamat:</strong> <?php echo $alamat; ?></p>
+            </div>
+          <?php endif; ?>
         </div>
       </main>
     </div>

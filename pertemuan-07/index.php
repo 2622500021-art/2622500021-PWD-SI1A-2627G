@@ -295,7 +295,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <h3>Motto Hidup</h3>
                 <p><i>"Setiap hari adalah kesempatan untuk belajar dan tumbuh."</i></p>
-
                 <h3>Semester (Perulangan while)</h3>
                 <ol>
                     <?php
