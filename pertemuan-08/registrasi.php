@@ -1,17 +1,17 @@
 <?php
-// Inisialisasi variabel
+
 $pesan = "";
 $nama = $email = $telepon = $alamat = "";
 
-// Memproses data jika form dikirim
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Ambil dan amankan data dari formulir
+
     $nama = htmlspecialchars(trim($_POST['nama']));
     $email = htmlspecialchars(trim($_POST['email']));
     $telepon = htmlspecialchars(trim($_POST['telepon']));
     $alamat = htmlspecialchars(trim($_POST['alamat']));
     
-    // Tampilkan pesan berhasil
+    
     $pesan = "<p class='sukses'>✅ Terima kasih <strong>$nama</strong>! Pendaftaran berhasil.</p>";
 }
 ?>
@@ -56,7 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </p>
 
         <div class="form-container">
-          <!-- Pesan Berhasil -->
+        
           <?php echo $pesan; ?>
 
           <form method="POST" action="registrasi.php">
@@ -107,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <button type="submit">Kirim Pendaftaran</button>
           </form>
 
-          <!-- 📋 BAGIAN TAMBAHAN: Tampilkan Data yang Dikirim -->
+          
           <?php if ($_SERVER["REQUEST_METHOD"] == "POST" && !empty($nama)): ?>
             <div class="data-hasil">
               <h3>📋 Data yang Anda Kirim:</h3>
