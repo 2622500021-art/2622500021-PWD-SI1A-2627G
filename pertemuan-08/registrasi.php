@@ -3,7 +3,6 @@
 $pesan = "";
 $nama = $email = $telepon = $alamat = "";
 
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $nama = htmlspecialchars(trim($_POST['nama']));
