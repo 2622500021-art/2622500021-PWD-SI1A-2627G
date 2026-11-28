@@ -22,168 +22,84 @@ echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>";
 
-// Mencegah error "Undefined variable" pada fungsi in_array()
-$minat = isset($_POST['minat']) ? $_POST['minat'] : [];
-$error = ""; // Variabel untuk menampung pesan error jika ada
-session_start();
+// P7: Memproses data formulir dan menyimpannya ke dalam session
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    $nama = trim((string) ($_POST["nama"] ?? ""));
+    $email = trim((string) ($_POST["email"] ?? ""));
+    $semesterForm = trim((string) ($_POST["semester"] ?? ""));
+    $tanggal = trim((string) ($_POST["tanggal"] ?? ""));
+    $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
+    $prodi = trim((string) ($_POST["prodi"] ?? ""));
+    $minat = $_POST["minat"] ?? [];
+    $pesan = trim((string) ($_POST["pesan"] ?? ""));
 
-// P7: penggunaan POST
-$nama = trim((string) ($_POST['nama'] ?? ''));
-$email = trim((string) ($_POST['email'] ?? ''));
-$semesterForm = trim((string) ($_POST['semester'] ?? ''));
-$jenisPesan = trim((string) ($_POST['jenis_pesan'] ?? ''));
-$prodi = trim((string) ($_POST['prodi'] ?? ''));
-$pesan = trim((string) ($_POST['pesan'] ?? ''));
-$tanggal = trim((string) ($_POST['tanggal'] ?? ''));
-$minat = $_POST['minat'] ?? [];
-
-$pesanKesalahan = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if ($nama === '') {
-        $pesanKesalahan .= 'Nama Lengkap wajib diisi. ';
-    }
-    if ($email === '') {
-        $pesanKesalahan .= 'Email wajib diisi. ';
-    }
-    if ($semesterForm === '') {
-        $pesanKesalahan .= 'Semester wajib diisi. ';
-    }
-    if ($tanggal === '') {
-        $pesanKesalahan .= 'Tanggal kunjungan wajib diisi. ';
-    }
-    if ($jenisPesan === '') {
-        $pesanKesalahan .= 'Jenis pesan wajib diisi. ';
-    }
-    if ($prodi === '') {
-        $pesanKesalahan .= 'Program studi wajib dipilih. ';
-    }
-    if ($pesan === '') {
-        $pesanKesalahan .= 'Pesan wajib diisi. ';
-    }
-    if (empty($minat)) {
-        $pesanKesalahan .= 'Minat wajib dipilih minimal satu. ';
-    }
-
-    if ($semesterForm !== '') {
-        $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
-
-        if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
-            $pesanKesalahan .= 'Semester harus berupa bilangan bulat antara 1-14. ';
-        }
-    }
-
-    if ($email !== '') {
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $pesanKesalahan .= 'Format email tidak valid. ';
-        }
-    }
-
-    if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
-        $pesanKesalahan .= 'Jenis pesan tidak valid. ';
-    }
-
-    if (!in_array($prodi, ['SI', 'TI', 'BD'], true)) {
-        $pesanKesalahan .= 'Program studi tidak valid. ';
-    }
-
-    $minatDiizinkan = ['HTML', 'CSS'];
-
+    // Checkbox dapat mengirimkan lebih dari saatu nilai.
     if (!is_array($minat)) {
-        $pesanKesalahan .= 'Format pilihan topik tidak valid. ';
-    } else {
-        foreach ($minat as $topik) {
-            if (!in_array($topik, $minatDiizinkan, true)) {
-                $pesanKesalahan .= 'Topik tidak valid. ';
-                break;
-            }
-        }
+        $minat = [];
     }
-}
 
-// P6: PHP dasar dan pemrograman sisi peladen
-// Bagian 1: Variabel dan konstanta
-$nim = "2622500021";
-$namaMahasiswa = "Liristiari";
-$programStudi = "SI";
-$tahunAkademik = "2026/2027";
-$semester = 4;
-$ipk = 3.75;
-$statusAktif = true;
-$catatanTambahan = null;
+    // Menyimpan semua data formulir ke dalam larik asosiatif di session
+    $_SESSION["data_formulir"] = [
+        "nama" => $nama,
+        "email" => $email,
+        "semester" => $semesterForm,
+        "tanggal" => $tanggal,
+        "jenis_pesan" => $jenisPesan,
+        "prodi" => $prodi,
+        "minat" => $minat,
+        "pesan" => $pesan
+    ];
 
-const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "Satpamal";
-
-// Bagian 2: Operator
-$batasSemester = 8;
-$sisaSemester = $batasSemester - $semester;
-$semesterValid = $semester >= 1 && $semester <= $batasSemester;
-$statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
-
-// Bagian 3: Percabangan if-elseif-else
-if ($semester < 3) {
-    $keteranganSemester = "Semester awal";
-} elseif ($semester <= 6) {
-    $keteranganSemester = "Semester menengah";
-} else {
-    $keteranganSemester = "Semester akhir";
-}
-
-$namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
-
-// Bagian 4: Percabangan switch-case-default
-switch ($programStudi) {
-    case "SI":
-        $fokusProgramStudi = "Sistem informasi dan proses bisnis";
-        break;
-    case "TI":
-        $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
-        break;
-    default:
-        $fokusProgramStudi = "Belum ditentukan";
-}
-
-// P7 Redirection & Session
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $_SESSION['pesanKesalahan'] = $pesanKesalahan;
-    $_SESSION['nama'] = $nama;
-    $_SESSION['email'] = $email;
-    $_SESSION['semester'] = $semesterForm;
-    $_SESSION['tanggal'] = $tanggal;
-    $_SESSION['jenis_pesan'] = $jenisPesan;
-    $_SESSION['prodi'] = $prodi;
-    $_SESSION['minat'] = $minat;
-    $_SESSION['pesan'] = $pesan;
-
-    header('Location: index.php');
+    // PRG: Mengarahkan kembali ke halaman sebelum menghasilkan  keluaran HTML.
+    header("Location: " . "index.php#contact");
     exit;
-}
 
-$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';
-$nama = $_SESSION['nama'] ?? '';
-$email = $_SESSION['email'] ?? '';
-$semesterForm = $_SESSION['semester'] ?? '';
-$tanggal = $_SESSION['tanggal'] ?? date("Y-m-d");
-$jenisPesan = $_SESSION['jenis_pesan'] ?? '';
-$prodi = $_SESSION['prodi'] ?? '';
-$minat = $_SESSION['minat'] ?? [];
-$pesan = $_SESSION['pesan'] ?? '';
+    // P6: PHP dasar dan Pemrograman sisi peladen
+    // Bagian 1: Vaariabel dan kostanta
+    $nim = "2622500021";
+    $namaMahasiswa = "Liristiari";
+    $programStudi = "Sistem Informasi";
+    $tahunAkademik = 2026/2027;
+    $semester = 1;
+    $ipk = 4.00;
+    $statusAktif = true;
+    $cataatan tambahan = null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Validasi apakah minimal satu checkbox pada 'minat' dipilih
-    if (!isset($_POST['minat']) || empty($_POST['minat'])) {
-        $error = "Pilih minimal satu topik yang diminati.";
+    const NAMA_MATA_KULIAH = "Pemrograman Web";
+    const PROFIL_GITHUB = "satpamal";
+
+    // Bagian 2: Operator
+    $batasSemester = 8;
+    $sisaSemester = $batasSemester - $semester;
+    $semesterValid = $semester >= 1 && $semester <= $batasSemester;
+    $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
+
+    // Bagian 3: Percabangan if-elself-else
+    if (Semester < 3) {
+        $keteranganSemester = "Semester awal";
+    } elseif ($semester <= 6) {
+        $keteranganSemester = "Semester menengah";
     } else {
-        $minat = $_POST['minat']; 
-        
-        // TODO: Lanjutkan proses simpan ke database di sini
-        // Contoh: mysqli_query($koneksi, "INSERT INTO ...");
-        
-        // Jika berhasil, Anda bisa mengalihkan halaman atau menampilkan pesan sukses
+        $keteranganSemester = "Semester akhir";
     }
-}
 
-?>
+    $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
+
+    // Bagian 4: Percabangan switch-case-default
+    switch ($programStudi) {
+        case "SI":
+            $fokusProgramStudi = "Sistem Informasi dan prosses bisnis";
+            break;
+        case "TI":
+            $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
+            break;
+          default:
+            $fokusProgramStudi = "Belum ditentukan";
+    }
+
+    // P7: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
+    $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
+    ?>
 <!doctype html>
 <html lang="id">
 <head>
@@ -481,3 +397,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <script src="script.js"></script>
 </body>
 </html>
+    
+
+    
