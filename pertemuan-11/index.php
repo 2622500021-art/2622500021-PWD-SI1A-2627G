@@ -2,16 +2,16 @@
 require_once("koneksi.php");
 require_once("index.php");
 
-//P11: Mengambil data kontak dari basis data menggunakan READ.
+// P11: Mengambil data kontak dari basis data menggunakan READ.
 $sql = "SELECT * FROM tbl_kontak_2622500021";
 $hasil = mysqli_query($koneksi, $sql);
 
-//P11: Memeriksa kebrhaasilan kueri SELECT
+// P11: Memeriksa kebrhaasilan kueri SELECT
 if (!$hasil) {
     die("kueri gagal dijalankan.");
 }
 
-//P11: Mengambil hasil kueri sebagai larik asosiatif
+// P11: Mengambil hasil kueri sebagai larik asosiatif
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
