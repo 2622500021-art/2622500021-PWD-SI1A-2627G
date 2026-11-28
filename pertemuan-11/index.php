@@ -11,11 +11,16 @@ if (!$hasil) {
     die("kueri gagal dijalankan.");
 }
 
-P11: Mengambil hasil kueri sebagai larik asosiatif
+//P11: Mengambil hasil kueri sebagai larik asosiatif
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
 }
+
+// P11: Pengujian sementara hasil pengambilan data.
+echo "<pre>";
+var_dump($dataKontak);
+echo "</pre>";
 
 // Mencegah error "Undefined variable" pada fungsi in_array()
 $minat = isset($_POST['minat']) ? $_POST['minat'] : [];
