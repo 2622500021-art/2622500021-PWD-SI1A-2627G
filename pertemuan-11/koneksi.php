@@ -13,3 +13,11 @@ $koneksi = mysqli_connect($host, $user, $password, $database);
 if (!$koneksi) {
     die("Koneksi ke basis data gagl");
 }
+
+</?php
+#dimatian pada P11
+#session_start();
+
+require_once("fungsi.php"); #Pengugunaan require_once() memastikan berkas tersebut tersedia dan tidak dimuat berulangkali.
+#P11
+require_once("koneksi.php");
