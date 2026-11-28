@@ -1,5 +1,11 @@
 # Pertemuan-02
 
+Pada pertemuan-02, saya belajar cara melihat kerja peramban, belajar emmet dan struktur halaman, dan membuat halaman profil saya
+Cara melihat kerja peramban, yakni:
+Saya membuat dua berkas HTML-satu ditulis lengkap. Lalu saya buka di peramban dan periksa strukturnya lewat fitur Inspect Element. Ternyata peramban tetap bisa menampilkan halaman meskipun kodenya belum dituliskan lengkap. Tapi kode harus tetap ditulis lengkap dan benar agar program bisa berjalan tanpa error
+Belajar Emmet & Struktur Halaman
+Saya belajar cara mempercepat penulisan kode pakai fitur Emmet di VS Code. Cukup ketik tanda ! lalu tab maka struktur dasar HHTML 5 langsung terbentuk otomatis
+Membuat Halaman Profil Saya
 Menyiapkan struktur Dasar HTML minimal, sebagai berikut:
 
 <!DOCTYPE html>
@@ -73,14 +79,14 @@ Daftar terurut dan tidak terurut
   </u1>
   </nav>
 - Daftar terurut menggunakan ol ketika urutan item memiliki makna. Pada halaman profil ol dapat digunakan untuk menuliskan
-  urutan target belajar atau lanngkah pengembangan yang ingin dilakukan mahasiswa.
+  urutan target belajar atau langkah pengembangan yang ingin dilakukan mahasiswa.
 
-1.                                           <ol>
+1.                                                  <ol>
                             <li>Memahami dasar-dasar HTML, CSS, dan Java Script.</li>
                             <li>Memahami cara menambahkan fungsi dan interaksi sederhana ke halaman web.</li>
                             <li>Mampu menyusun halaman web yang rapi dan terstruktur.</li>
                         </ol>
-2.                                            <ol>
+2.                                                   <ol>
                             <li>Membaca buku novel</li>
                             <li>Memasak</li>
                         </ol>
