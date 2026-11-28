@@ -4,7 +4,12 @@ require_once("index.php");
 
 //P11: Mengambil data kontak dari basis data menggunakan READ.
 $sql = "SELECT * FROM tbl_kontak_2622500021";
+$hasil = mysqli_query($koneksi, $sql);
 
+//P11: Memeriksa kebrhaasilan kueri SELECT
+if (!$hasil) {
+    die("kueri gagal dijalankan.");
+}
 
 // Mencegah error "Undefined variable" pada fungsi in_array()
 $minat = isset($_POST['minat']) ? $_POST['minat'] : [];
