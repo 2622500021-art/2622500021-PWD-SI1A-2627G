@@ -3,7 +3,7 @@
 $host = "localhost";
 $user = "root";
 $password = "";
-$database = "db_pwd_nim";
+$database = "db_pwd_2622500021";
 
 // Membuat koneksi PHP dengan MySQL dengan menggunakan MySQLi
 mysqli_report(MYSQLI_REPORT_OFF);
