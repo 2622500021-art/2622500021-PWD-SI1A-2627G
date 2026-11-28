@@ -1,4 +1,10 @@
 <?php
+require_once("koneksi.php");
+require_once("index.php");
+
+//P11: Mengambil data kontak dari basis data menggunakan READ
+
+
 // Mencegah error "Undefined variable" pada fungsi in_array()
 $minat = isset($_POST['minat']) ? $_POST['minat'] : [];
 $error = ""; // Variabel untuk menampung pesan error jika ada
