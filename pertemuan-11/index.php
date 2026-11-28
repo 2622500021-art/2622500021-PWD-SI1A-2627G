@@ -2,7 +2,8 @@
 require_once("koneksi.php");
 require_once("index.php");
 
-//P11: Mengambil data kontak dari basis data menggunakan READ
+//P11: Mengambil data kontak dari basis data menggunakan READ.
+$sql = "SELECT * FROM tbl_kontak_2622500021";
 
 
 // Mencegah error "Undefined variable" pada fungsi in_array()
