@@ -63,10 +63,10 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $semester = 1;
     $ipk = 4.00;
     $statusAktif = true;
-    $cataatan tambahan = null;
+    $cataatanTambahan = null;
 
-    const NAMA_MATA_KULIAH = "Pemrograman Web";
-    const PROFIL_GITHUB = "satpamal";
+   const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+   const PROFIL_GITHUB = "satpamal";
 
     // Bagian 2: Operator
     $batasSemester = 8;
@@ -99,7 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
     // P7: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
     $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
-    ?>
+   ?>
 <!doctype html>
 <html lang="id">
 <head>
@@ -110,50 +110,10 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 </head>
 
 <body>
-     <!-- Tampilkan pesan error di bawah atau di atas form jika validasi gagal -->
-    <?php if (!empty($error)): ?>
-        <div style="color: red; margin-bottom: 10px;"><?php echo $error; ?></div>
-    <?php endif; ?>
-
-    <!-- Form HTML Anda -->
-    <form id="contactForm" action="index.php" method="post">
-        
-        <fieldset class="form-group">
-            <legend>Topik yang Diminati</legend>
-            
-            <input 
-                type="checkbox" 
-                id="minat-html" 
-                name="minat[]" 
-                value="HTML"
-                <?= in_array('HTML', $minat) ? 'checked' : '' ?> />
-            <label for="minat-html">HTML</label>
-
-            <input 
-                type="checkbox" 
-                id="minat-css" 
-                name="minat[]" 
-                value="CSS"
-                <?= in_array('CSS', $minat) ? 'checked' : '' ?> />
-            <label for="minat-css">CSS</label>
-            
-        </fieldset>
-
-        <!-- Pesan error teks kecil seperti di gambar Anda bisa ditaruh di sini -->
-        <?php if (!empty($error)): ?>
-            <span style="color: red; font-size: 12px;"><?php echo $error; ?></span><br>
-        <?php endif; ?>
-
-        <button type="submit" name="kirim">Kirim</button>
-        <button type="reset">Batal</button>
-
-    </form>
-
-</body>
-</html>
 <header>
         <div class="header-top">
             <h1>PROFIL SAYA</h1>
+
             <button
                 class="nav-toggle"
                 id="navToggle"
@@ -176,10 +136,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     <main>
         <section id="home">
             <h2>Halo! Selamat Datang 😊</h2>
-            <p>
-                Hai teman-teman, perkenalkan nama saya <strong><?= $namaMahasiswa ?></strong>.
-                Asal daerah saya adalah kecamatan <i>Mentok</i> Kabupaten <i>Bangka Barat</i>.
-            </p>
+           <p>Halo, saya <?= tebal($namaMahasiswa); ?>. Saya sedang mempelajari matakuliah <strong><?=
+bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahunAkademik); ?>.</p>
+               
             <div class="bingkai-foto">
                 <img
                     src="../Foto.jpeg"
@@ -204,8 +163,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                 <h3>Target Belajar (Perulangan for)</h3>
                 <ol>
                     <?php
+                    // Perulangan for tanpa larik; materi larik dibahas pada P9.
                     for ($i = 1; $i <= 3; $i++) {
-                        echo "<li>";
+                        echo "<li>Target belajar ke-" . $i .":";
                         switch ($i) {
                             case 1:
                                 echo "Memahami dasar-dasar HTML, CSS, dan JavaScript.";
@@ -215,188 +175,87 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                                 break;
                             case 3:
                                 echo "Mampu menyusun halaman web yang rapi dan terstruktur.";
-                                break;
+                                break; 
+                                case 4:
+                                    echo "Memahammi sintaks dasar PHP dan belajar MySQL"
+                                    break;
+                                    default:
+                                    echo "Belum dipetakan"
+                                    break;
                         }
                         echo "</li>";
                     }
                     ?>
-                </ol>
-
-                <h3>Hobi</h3>
-                <ol>
-                    <?php
-                    $daftarHobi = ["Membaca buku novel", "Memasak"];
-                    foreach ($daftarHobi as $hobi) {
-                        echo "<li>" . htmlspecialchars($hobi) . "</li>";
-                    }
-                    ?>
-                </ol>
-
-                <h3>Motto Hidup</h3>
-                <p><i>"Setiap hari adalah kesempatan untuk belajar dan tumbuh."</i></p>
-                <h3>Semester (Perulangan while)</h3>
-                <ol>
-                    <?php
-                    $nomorSemester = 1;
-                    while ($nomorSemester <= 3) {
-                        echo "<li>Semester " . $nomorSemester . "</li>";
-                        $nomorSemester++; // Operator Penugasan
-                    }
-                    ?>
-                </ol>
-            </article>
-        </section>
-
-        <section id="contact">
-            <h2>KONTAK</h2>
-            <p>
-                Kunjungi
-                <a target="_blank" rel="noopener noreferrer" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>.
-            </p>
-
-            <?php if (!empty($pesanKesalahan)): ?>
-                <p style="color: red;"><?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8') ?></p>
-            <?php endif; ?>
-
-            <form id="contactForm" action="index.php" method="post" novalidate>
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
-                    <input
-                        class="input-form"
-                        type="text"
-                        id="nama"
-                        name="nama"
-                        placeholder="Masukkan nama lengkap Anda"
-                        minlength="3"
-                        maxlength="50"
-                        value="<?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?>"
-                        required />
-                </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input
-                        class="input-form"
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="nama@email.com"
-                        value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
-                        required />
-                </div>
-                <div class="form-group">
-                    <label for="semester">Semester</label>
-                    <input
-                        class="input-form"
-                        type="number"
-                        id="semester"
-                        name="semester"
-                        min="1"
-                        max="8"
-                        value="<?= htmlspecialchars($semesterForm, ENT_QUOTES, 'UTF-8') ?>"
-                        required />
-                </div>
-                <div class="form-group">
-                    <label for="tanggal">Tanggal Kunjungan</label>
-                    <input
-                        class="input-form"
-                        type="date"
-                        id="tanggal"
-                        name="tanggal"
-                        value="<?= htmlspecialchars($tanggal, ENT_QUOTES, 'UTF-8') ?>"
-                        required />
-                </div>
-                
-                <fieldset class="form-group">
-                    <legend>Jenis Pesan</legend>
-                    <input
-                        type="radio"
-                        id="pertanyaan"
-                        name="jenis_pesan"
-                        value="pertanyaan"
-                        <?= $jenisPesan === 'pertanyaan' ? 'checked' : '' ?>
-                        required />
-                    <label for="pertanyaan">Pertanyaan</label>
-                    <input
-                        type="radio"
-                        id="saran"
-                        name="jenis_pesan"
-                        value="saran"
-                        <?= $jenisPesan === 'saran' ? 'checked' : '' ?> />
-                    <label for="saran">Saran</label>
-                </fieldset>
-
-                <fieldset class="form-group">
-                    <legend>Topik yang Diminati</legend>
-                    <input
-                        type="checkbox"
-                        id="minat-html"
-                        name="minat[]"
-                        value="HTML"
-                        <?= in_array('HTML', $minat) ? 'checked' : '' ?> />
-                    <label for="minat-html">HTML</label>
-                    <input
-                        type="checkbox"
-                        id="minat-css"
-                        name="minat[]"
-                        value="CSS"
-                        <?= in_array('CSS', $minat) ? 'checked' : '' ?> />
-                    <label for="minat-css">CSS</label>
-                </fieldset>
-
-                <div class="form-group">
-                    <label for="prodi">Program Studi</label>
-                    <input class="input-form" type="hidden" name="dummy" /> <!-- placeholder alignment -->
-                    <select class="input-form" id="prodi" name="prodi" required>
-                        <option value="">-- Pilih Program Studi --</option>
-                        <option value="SI" <?= $prodi === 'SI' ? 'selected' : '' ?>>Sistem Informasi</option>
-                        <option value="TI" <?= $prodi === 'TI' ? 'selected' : '' ?>>Teknik Informatika</option>
-                        <option value="BD" <?= $prodi === 'BD' ? 'selected' : '' ?>>Bisnis Digital</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="pesan">Pesan</label>
-                    <textarea
-                        class="input-form"
-                        id="pesan"
-                        name="pesan"
-                        maxlength="300"
-                        placeholder="Tulis pesan Anda"
-                        required><?= htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8') ?></textarea>
-                </div>
-                <p id="formFeedback" aria-live="polite"></p>
-                <button type="submit">Kirim</button>
-                <button type="reset">Batal</button>
-            </form>
-
-            <?php if (!empty($nama) && empty($pesanKesalahan)): ?>
-                <h3>Data yang Diterima Peladen</h3>
-                <p>Nama: <?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?></p>
-                <p>Email: <?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?></p>
-                <p>Semester: <?= htmlspecialchars($semesterForm, ENT_QUOTES, 'UTF-8') ?></p>
-                <p>Tanggal kunjungan: <?= htmlspecialchars($tanggal, ENT_QUOTES, 'UTF-8') ?></p>
-                <p>Jenis pesan: <?= htmlspecialchars($jenisPesan, ENT_QUOTES, 'UTF-8') ?></p>
-                <p>Program studi: <?= htmlspecialchars($prodi, ENT_QUOTES, 'UTF-8') ?></p>
-                <p>Minat:</p>
-                <?php if (is_array($minat) && count($minat) > 0): ?>
+                    </o1>
+                  
+                    <!-- P9: contoh penggunaan array terindeks -->
+                     <h3>Teknologi Web yang Dipelajari</h3>
+                     <p>
+                        Teknologi pertama yang dipelajari:
+                        <?= bersihkan($teknologiWeb[0]); ?>
+                    </p>
+                    
+                    <p>Daftar teknologi yang dipelajari:</p>
                     <ul>
-                    <?php foreach ($minat as $topik): ?>
-                        <li><?= htmlspecialchars((string) $topik, ENT_QUOTES, 'UTF-8') ?></li>
-                    <?php endforeach; ?>
-                    </ul>
-                <?php else: ?>
-                    <p>Tidak ada minat yang dipilih.</p>
-                <?php endif; ?>
-                <p>Pesan:</p>
-                <p><?= nl2br(htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8')) ?></p>
-            <?php endif; ?>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; <?= date("Y") ?> <?= $namaMahasiswa ?> [<?= $nim ?>]</p>
-    </footer>
-    <script src="script.js"></script>
-</body>
-</html>
-    
-
-    
+                        <?php foreach ($teknologiWeb as $teknologi): ?>
+                            <li><?= bersihkan($teknologi); ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <h3>Semester (Perulangan while):</h3>
+                        <ol>
+                            <?php
+                            $nomorSemester = 1;
+                            while ($nomorSemester <= 3) {
+                                echo "<li>Semester " . $nomorSemester . "</li>";
+                                $nomorSemester++;
+                                }
+                                ?>
+                                </ol>
+                            </article>
+                        </section>
+                        <section id="contact">
+                            <h2>Kontak</h2>
+                            <p>
+                                Kunjungi
+                                <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub
+                                    saya</a>.
+                                </p>
+                                <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php"
+                                method="post" novalidate>
+                                <div class="form-group">
+                                    <label for="nama">Nama Lengkap</label><br />
+                                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama
+                                    lengkap" minlength="3" maxlength="50" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label><br />
+                                    <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com"
+                                    required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="semester">Semester</label><br />
+                                    <input class="input-form" type="number" id="semester" name="semester" min="1" max="14"
+                                    required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="tanggal">Tanggal Kunjungan</label><br />
+                                    <input class="input-form" type="date" id="tanggal" name="tanggal" required />
+                                </div>
+                                <div class="form-group">
+                                    <p>Jenis Pesan</p>
+                                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+                                    <label for="pertanyaan">Pertanyaan</label>
+                                    <input type="radio" id="saran" name="jenis_pesan" value="saran" />
+                                    <label for="saran">Saran</label>
+                                </div>
+                                <div class="form-group">
+                                    <p>Topik yang Diminati</p>
+                                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+                                    <label for="minat-html">HTML</label>
+                                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+                                    <label for="minat-css">CSS</label>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prodi">Program Studi</label><br />
+                                    <select class="input-form" id="prodi" name="prodi" required>
+                                        <option value="">-- Pilih Program Studi --</option
