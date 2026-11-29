@@ -171,46 +171,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-     <!-- Tampilkan pesan error di bawah atau di atas form jika validasi gagal -->
-    <?php if (!empty($error)): ?>
-        <div style="color: red; margin-bottom: 10px;"><?php echo $error; ?></div>
-    <?php endif; ?>
-
-    <!-- Form HTML Anda -->
-    <form id="contactForm" action="index.php" method="post">
-        
-        <fieldset class="form-group">
-            <legend>Topik yang Diminati</legend>
-            
-            <input 
-                type="checkbox" 
-                id="minat-html" 
-                name="minat[]" 
-                value="HTML"
-                <?= in_array('HTML', $minat) ? 'checked' : '' ?> />
-            <label for="minat-html">HTML</label>
-
-            <input 
-                type="checkbox" 
-                id="minat-css" 
-                name="minat[]" 
-                value="CSS"
-                <?= in_array('CSS', $minat) ? 'checked' : '' ?> />
-            <label for="minat-css">CSS</label>
-            
-        </fieldset>
-
-        <!-- Pesan error teks kecil seperti di gambar Anda bisa ditaruh di sini -->
-        <?php if (!empty($error)): ?>
-            <span style="color: red; font-size: 12px;"><?php echo $error; ?></span><br>
-        <?php endif; ?>
-
-        <button type="submit" name="kirim">Kirim</button>
-        <button type="reset">Batal</button>
-
-    </form>
-
-</body>
 </html>
 <header>
         <div class="header-top">
