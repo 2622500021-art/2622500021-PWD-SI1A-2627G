@@ -84,7 +84,7 @@ $namaMahasiswa = "Liristiari";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
 $semester = 4;
-$ipk = 3.75;
+$ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
 

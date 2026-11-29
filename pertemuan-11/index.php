@@ -5,7 +5,7 @@ const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "satpamal";
 
 require_once("koneksi.php");
-require_once("index.php");
+require_once("fungsi.php"); #P11
 
 // P11: Mengambil data kontak dari basis data menggunakan READ.
 $sql = "SELECT * FROM tbl_kontak_2622500021";
@@ -37,13 +37,24 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $prodi = trim((string) ($_POST["prodi"] ?? ""));
     $minat = $_POST["minat"] ?? [];
     $pesan = trim((string) ($_POST["pesan"] ?? ""));
+}
 
-    // Checkbox dapat mengirimkan lebih dari saatu nilai.
-    if (!is_array($minat)) {
-        $minat = [];
-    }
+    // Checkbox dapat mengirimkan lebih dari satu nilai.
+$minat = $_POST['minat'] ?? [];
 
-    // Menyimpan semua data formulir ke dalam larik asosiatif di session
+if (!is_array($minat)) {
+    $minat = [];
+}
+
+// Checkbox dapat mengirimkan lebih dari satu nilai.
+$minat = $_POST['minat'] ?? [];
+
+if (!is_array($minat)) {
+    $minat = [];
+}
+
+// Menyimpan semua data formulir ke dalam larik asosiatif di session
+if ($_SERVER['REQUEST_METHOD'] === "POST") {  
     $_SESSION["data_formulir"] = [
         "nama" => $nama,
         "email" => $email,
@@ -55,9 +66,15 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         "pesan" => $pesan
     ];
 
+    header("Location: index.php#contact");
+    exit; 
+}
+
     // PRG: Mengarahkan kembali ke halaman sebelum menghasilkan  keluaran HTML.
-    header("Location: " . "index.php#contact");
+    if ($_SERVER['REQUEST_METHOD'] === "POST") {
+        header("Location: index.php#contact");
     exit;
+    }
 
     // P6: PHP dasar dan Pemrograman sisi peladen
     // Bagian 1: Vaariabel dan kostanta
@@ -76,14 +93,14 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $semesterValid = $semester >= 1 && $semester <= $batasSemester;
     $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu diperiksa";
 
-    // Bagian 3: Percabangan if-elself-else
-    if (Semester < 3) {
-        $keteranganSemester = "Semester awal";
-    } elseif ($semester <= 6) {
-        $keteranganSemester = "Semester menengah";
-    } else {
-        $keteranganSemester = "Semester akhir";
-    }
+    // Bagian 3: Percabangan if-elseif-else
+if ($semester < 3) {
+    $keteranganSemester = "Semester awal";
+} elseif ($semester <= 6) {
+    $keteranganSemester = "Semester menengah";
+} else {
+    $keteranganSemester = "Semester akhir";
+}
 
     $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : (($programStudi == "TI") ? "Teknik Informatika" : "Lainnya");
 
