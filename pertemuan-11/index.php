@@ -1,4 +1,9 @@
 <?php
+session_start();
+
+const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+const PROFIL_GITHUB = "satpamal";
+
 require_once("koneksi.php");
 require_once("index.php");
 
@@ -64,10 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $ipk = 4.00;
     $statusAktif = true;
     $cataatanTambahan = null;
-
-   const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-   const PROFIL_GITHUB = "satpamal";
-
+    
     // Bagian 2: Operator
     $batasSemester = 8;
     $sisaSemester = $batasSemester - $semester;
@@ -176,11 +178,11 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                             case 3:
                                 echo "Mampu menyusun halaman web yang rapi dan terstruktur.";
                                 break; 
-                                case 4:
-                                    echo "Memahammi sintaks dasar PHP dan belajar MySQL"
+                            case 4:
+                                    echo "Memahami sintaks dasar PHP dan belajar MySQL";
                                     break;
                                     default:
-                                    echo "Belum dipetakan"
+                                    echo "Belum dipetakan";
                                     break;
                         }
                         echo "</li>";
@@ -258,4 +260,47 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                 <div class="form-group">
                                     <label for="prodi">Program Studi</label><br />
                                     <select class="input-form" id="prodi" name="prodi" required>
-                                        <option value="">-- Pilih Program Studi --</option
+                                        <option value="">-- Pilih Program Studi --</option>
+                                        <option value="SI">Sistem Informasi</option>
+                                        <option value="TI">Teknik Informatika</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pesan">Pesan</label><br />
+                                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan
+                                    Anda" required></textarea>
+                                </div>
+                                <button type="submit">Kirim</button>
+                                <button type="reset">Batal</button>
+                                <p class="form-feedback" data-form-feedback aria-live="polite"></p>
+                            </form>
+                            <article id="hasilKontak" class="submission-result" aria-live="polite">
+                                <h3>Data Kontak dari Basis Data</h3>
+                                <?php if (count($dataKontak) > 0): ?>
+                                    <!-- Perulangan foreach untuk menampilkan data kontak. -->
+                                     <?php foreach ($dataKontak as $data): ?>
+                                        <section>
+                                            <!-- Data kontak ditampilkan di sini. -->
+                                             <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+                                             <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
+                                             <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
+                                             <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
+                                             <p><strong>Tanggal Kunjungan:</strong> <?= bersihkan($data["tanggal"]); ?></p>
+                                             <p><strong>Jenis Pesan:</strong> <?= bersihkan($data["jenis_pesan"]); ?></p>
+                                             <p><strong>Topik yang Diminati:</strong> <?= bersihkan($data["minat"]); ?></p>
+                                             <p><strong>Program Studi:</strong> <?= bersihkan($data["prodi"]); ?></p>
+                                             <p><strong>Pesan:</strong> <?= nl2br(bersihkan($data["pesan"])); ?></p>
+                                            </section>
+                                            <?php endforeach; ?>
+                                            <?php else: ?>
+                                                <p>Belum ada data kontak yang tersimpan.</p>
+                                                <?php endif; ?>
+                                            </article>
+                                        </section>
+                                    </main>
+                                    <footer>
+                                        <p>&copy; <?= date("Y"); ?> <?= bersihkan($namaMahasiswa); ?> [<?= bersihkan($nim); ?>]</p>
+                                    </footer>
+                                    <script src="script.js"></script>
+                                </body>
+                                </html>
