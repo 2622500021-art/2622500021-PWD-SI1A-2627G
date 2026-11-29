@@ -243,8 +243,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                 method="post" novalidate>
                                 <div class="form-group">
                                     <label for="nama">Nama Lengkap</label><br />
-                                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama
-                                    lengkap" minlength="3" maxlength="50" required />
+                                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
                                 </div>
                                 <div class="form-group">
                                     <label for="email">Email</label><br />
@@ -284,8 +283,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                 </div>
                                 <div class="form-group">
                                     <label for="pesan">Pesan</label><br />
-                                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan
-                                    Anda" required></textarea>
+                                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
                                 </div>
                                 <button type="submit">Kirim</button>
                                 <button type="reset">Batal</button>
