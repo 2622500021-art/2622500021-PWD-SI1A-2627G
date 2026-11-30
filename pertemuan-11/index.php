@@ -285,8 +285,8 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                     <label for="pesan">Pesan</label><br />
                                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
                                 </div>
-                                <button type="submit">Kirim</button>
-                                <button type="reset">Batal</button>
+                               <button type="submit">Kirim</button>
+                               <button type="reset">Batal</button>
                                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
                             </form>
                             <article id="hasilKontak" class="submission-result" aria-live="polite">

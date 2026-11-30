@@ -42,6 +42,11 @@ CREATE TABLE `tbl_kontak_2622500021` (
 --
 -- Indexes for dumped tables
 --
+INSERT INTO `tbl_kontak_2622500021` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
+(1, 'Liristiari', '2622500021@mahasiswa.atmaluhur.ac.id', 2, '2026-11-27', 'saran', 'HTML, CSS', 'SI', 'Rajin-rajin belajar, jangan sampai menyesal dikemudian hari'),
+(2, 'Lilis', 'liristiari3@gmail.com', 2, '2026-11-27', 'saran', 'HTML, CSS', 'SI', 'Rajin-rajin belajar, jangan sampai menyesal dikemudian hari'),
+(3, 'Lilis', 'liristiari3@gmail.com', 2, '2026-11-27', 'saran', 'HTML, CSS', 'SI', 'Rajin-rajin belajar, jangan sampai menyesal dikemudian hari');
+
 
 --
 -- Indexes for table `tbl_kontak_2622500021`
