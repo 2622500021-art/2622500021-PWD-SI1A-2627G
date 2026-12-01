@@ -183,15 +183,14 @@ if (count($errors) > 0) {
         // Menutup statement.
         mysqli_stmt_close($stmt);
     } else {
-        // Menyimpan kesalahan persiapan statement ke dalam session.
-        $_SESSION["form_errors"] = ["Terjadi kesalahan saat menyiapkan kueri."];
-    }
-    header("Location: index.php#contact");
-    exit; 
-}
+        $_SESSION["old_input"] = $oldInput;
+        "Kueri penyimpanan data gagal disiapkan.";
+        ];
 
-    // PRG: Mengarahkan kembali ke halaman sebelum menghasilkan  keluaran HTML.
-    if ($_SERVER['REQUEST_METHOD'] === "POST") {
+      $SESSION["old_input"] = $oldInput;
+      unset($_SESSION["status_validasi"]);
+    }
+   }
     
     //Mengarahkan kembali browser ke halaman GET.
     header("Location: index.php#contact");
@@ -202,6 +201,11 @@ if (count($errors) > 0) {
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? null;
 $soldInput = $_SESSION["old_input"] ?? [];
+
+// P12: Menghapus pesan sementara agar hanya tampil satu kali.
+unset($_SESSION["form_errors"]);
+unset($_SESSION["status_validasi"]);
+unset($_SESSION["old_input"]);
 
 
     // P6: PHP dasar dan Pemrograman sisi peladen
@@ -452,7 +456,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                <button type="reset">Batal</button>
                                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
                             </form>
-                            
+
                             <article id="hasilKontak" class="submission-result" aria-live="polite">
                                 <h3>Data Kontak dari Basis Data</h3>
                                 <?php if (count($dataKontak) > 0): ?>
