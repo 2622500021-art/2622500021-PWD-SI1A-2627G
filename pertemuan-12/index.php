@@ -62,6 +62,18 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         ? trim($_POST["pesan"])
         : "";
 
+        // Mengambil data checkbox.
+    $minatInput = $_POST["minat"] ?? [];
+    $minatValid = [];
+
+    if (is_array($minatInput)) {
+        foreach ($minatInput as $pilihan) {
+         if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) { 
+            $minatValid[] = $pilihan;
+            }
+        }
+    }
+
     // Validasi nama.
     if (sterlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus memiliki panjang antara 3 hingga 50 karakter.";
@@ -86,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
    (int) ($bagianTanggal[2],  
     (int) ($bagianTanggal[0];
     );
-  }
+    }
 
         // validasi jenis pesan.
     if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
@@ -94,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     }
     
     // Validasi topik yang diminati.
-    if (coun($minat) === 0) {
+    if (count($minat) === 0) {
         $errors[] = "Setidaknya satu topik yang diminati harus dipilih.";
     }
 
@@ -144,6 +156,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         "minat" => $minat,
         "pesan" => $pesan
     ];
+
+    // Mengabungkan pilihan minat menjadi satu teks.
+    $minatTeks = implode(", ", $minat);
 
     header("Location: index.php#contact");
     exit; 
