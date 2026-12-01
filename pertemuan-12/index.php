@@ -192,9 +192,17 @@ if (count($errors) > 0) {
 
     // PRG: Mengarahkan kembali ke halaman sebelum menghasilkan  keluaran HTML.
     if ($_SERVER['REQUEST_METHOD'] === "POST") {
-        header("Location: index.php#contact");
+    
+    //Mengarahkan kembali browser ke halaman GET.
+    header("Location: index.php#contact");
     exit;
     }
+
+// P12: Mengambil pesan semntara dari session setelah redirect.
+$errors = $_SESSION["form_errors"] ?? [];
+$statusValidasi = $_SESSION["status_validasi"] ?? null;
+$soldInput = $_SESSION["old_input"] ?? [];
+
 
     // P6: PHP dasar dan Pemrograman sisi peladen
     // Bagian 1: Vaariabel dan kostanta
@@ -206,6 +214,9 @@ if (count($errors) > 0) {
     $ipk = 4.00;
     $statusAktif = true;
     $catatanTambahan = null;
+
+    const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+    const PROFIL_GITHUB = "satpamal";
     
     // Bagian 2: Operator
     $batasSemester = 8;
@@ -359,40 +370,69 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                 <a target="_blank" href="https://github.com/<?= bersihkan(PROFIL_GITHUB); ?>">profil GitHub
                                     saya</a>.
                                 </p>
+
+                                <?php if (count($errors) > 0): ?>)
+                                    <ul class="form-feedback-error">
+                                        <?php foreach ($errors as $error): ?>
+                                            <li><?= bersihkan($error); ?></li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                        <?php endif; ?>
+
+                                        <?php if ($statusValidasi !== ""): ?>
+                                            <p class="form-feedback-success">
+                                                <?= bersihkan($statusValidasi); ?>
+                                            
+                                            </p>
+                                            <?php endif; ?>
                                 <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php"
                                 method="post" novalidate>
                                 <div class="form-group">
                                     <label for="nama">Nama Lengkap</label><br />
-                                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required />
+                                    <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required 
+                                    value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
                                 </div>
+
                                 <div class="form-group">
                                     <label for="email">Email</label><br />
                                     <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com"
-                                    required />
+                                    required 
+                                    value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
                                 </div>
+
                                 <div class="form-group">
                                     <label for="semester">Semester</label><br />
                                     <input class="input-form" type="number" id="semester" name="semester" min="1" max="14"
-                                    required />
+                                    required
+                                    value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
                                 </div>
+
                                 <div class="form-group">
                                     <label for="tanggal">Tanggal Kunjungan</label><br />
-                                    <input class="input-form" type="date" id="tanggal" name="tanggal" required />
+                                    <input class="input-form" type="date" id="tanggal" name="tanggal" required 
+                                    value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
                                 </div>
+
                                 <div class="form-group">
                                     <p>Jenis Pesan</p>
-                                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required />
+                                    <input type="radio" id="pertanyaan" name="jenis_pesan" value="pertanyaan" required 
+                                    <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> />
                                     <label for="pertanyaan">Pertanyaan</label>
-                                    <input type="radio" id="saran" name="jenis_pesan" value="saran" />
+                                    <input type="radio" id="saran" name="jenis_pesan" value="saran" 
+                                    <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : ""; ?> />
                                     <label for="saran">Saran</label>
+                                    
                                 </div>
                                 <div class="form-group">
                                     <p>Topik yang Diminati</p>
-                                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" />
+                                    <input type="checkbox" id="minat-html" name="minat[]" value="HTML" 
+                                    <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : ""; ?> />
                                     <label for="minat-html">HTML</label>
-                                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" />
+                                    <input type="checkbox" id="minat-css" name="minat[]" value="CSS" 
+                                    <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : ""; ?> />
                                     <label for="minat-css">CSS</label>
                                 </div>
+
                                 <div class="form-group">
                                     <label for="prodi">Program Studi</label><br />
                                     <select class="input-form" id="prodi" name="prodi" required>
@@ -401,14 +441,18 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                         <option value="TI">Teknik Informatika</option>
                                     </select>
                                 </div>
+
                                 <div class="form-group">
                                     <label for="pesan">Pesan</label><br />
-                                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required></textarea>
+                                    <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required>
+                                    <?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8"); ?></textarea>
                                 </div>
+
                                <button type="submit">Kirim</button>
                                <button type="reset">Batal</button>
                                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
                             </form>
+                            
                             <article id="hasilKontak" class="submission-result" aria-live="polite">
                                 <h3>Data Kontak dari Basis Data</h3>
                                 <?php if (count($dataKontak) > 0): ?>
