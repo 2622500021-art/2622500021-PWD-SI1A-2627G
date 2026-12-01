@@ -81,11 +81,11 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $nim = "2622500021";
     $namaMahasiswa = "Liristiari";
     $programStudi = "Sistem Informasi";
-    $tahunAkademik = 2026/2027;
+    $tahunAkademik = "2026/2027";
     $semester = 1;
     $ipk = 4.00;
     $statusAktif = true;
-    $cataatanTambahan = null;
+    $catatanTambahan = null;
     
     // Bagian 2: Operator
     $batasSemester = 8;
