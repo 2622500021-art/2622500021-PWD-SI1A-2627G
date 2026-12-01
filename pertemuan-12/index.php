@@ -22,11 +22,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
 }
 
-// P11: Pengujian sementara hasil pengambilan data.
-echo "<pre>";
-var_dump($dataKontak);
-echo "</pre>";
-
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
@@ -75,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     }
 
     // Validasi nama.
-    if (sterlen($nama) < 3 || strlen($nama) > 50) {
+    if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus memiliki panjang antara 3 hingga 50 karakter.";
     }
 // Validasi email.
@@ -91,14 +86,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $errors[] = "Semester harus berupa angka antara 1 hingga 14.";
 
    // Validasi tanggal.
-   $bagianTanggal = explode("-", $tanggal);
+   $tanggalValid = false;
+   
+   if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+    $bagianTanggal = explode("-", $tanggal);
 
-   $tanggalValid = checkdate
-   (int) ($bagianTanggal[1],
-   (int) ($bagianTanggal[2],  
-    (int) ($bagianTanggal[0];
-    );
-    }
+   $tanggalValid = checkdate(
+       (int) ($bagianTanggal[1]),
+       (int) ($bagianTanggal[2]),
+       (int) ($bagianTanggal[0])
+   );
+
+if (!$tanggalValid) {
+    $errors[] = "Tanggal kunjungan tidak valid.'";
+}
 
         // validasi jenis pesan.
     if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
@@ -119,43 +120,29 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     if (strlen($pesan) === 0 || strlen($pesan) > 300) {
         $errors[] = "Pesan harus memiliki panjang antara 1 hingga 300 karakter.";
     }
-if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    $nama = trim((string) ($_POST["nama"] ?? ""));
-    $email = trim((string) ($_POST["email"] ?? ""));
-    $semesterForm = trim((string) ($_POST["semester"] ?? ""));
-    $tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-    $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-    $prodi = trim((string) ($_POST["prodi"] ?? ""));
-    $minat = $_POST["minat"] ?? [];
-    $pesan = trim((string) ($_POST["pesan"] ?? ""));
-}
 
-    // Checkbox dapat mengirimkan lebih dari satu nilai.
-$minat = $_POST['minat'] ?? [];
-
-if (!is_array($minat)) {
-    $minat = [];
-}
-
-// Checkbox dapat mengirimkan lebih dari satu nilai.
-$minat = $_POST['minat'] ?? [];
-
-if (!is_array($minat)) {
-    $minat = [];
-}
-
-// Menyimpan semua data formulir ke dalam larik asosiatif di session
-if ($_SERVER['REQUEST_METHOD'] === "POST") {  
-    $_SESSION["data_formulir"] = [
+   // Menyimpan input untuk ditampilkan kembali di formulir jika validasi gagal.
+    $oldInput = [
         "nama" => $nama,
         "email" => $email,
         "semester" => $semesterForm,
         "tanggal" => $tanggal,
         "jenis_pesan" => $jenisPesan,
+        "minat" => $minatValid,
         "prodi" => $prodi,
-        "minat" => $minat,
         "pesan" => $pesan
     ];
+
+if (count($errors) > 0) {
+    // Menyimpan kesalahan validasi dan input lama ke dalam session.
+    $_SESSION["form_errors"] = $errors;
+    $_SESSION["old_input"] = $oldInput;
+   unset($_SESSION["status_validasi"]);
+} else {
+
+    // Menyiapkan kueri INSERT. 
+    $sqlInsert = "INSERT INTO tbl_kontak_2622500021 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
     // Mengabungkan pilihan minat menjadi satu teks.
     $minatTeks = implode(", ", $minat);
