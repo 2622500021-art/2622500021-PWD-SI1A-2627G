@@ -1,11 +1,11 @@
 <?php
-session_start();
+session_start(); #P12
 
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
 const PROFIL_GITHUB = "satpamal";
 
-require_once("koneksi.php");
-require_once("fungsi.php"); #P11
+require_once("fungsi.php");
+require_once("koneksi.php"); #P11
 
 // P11: Mengambil data kontak dari basis data menggunakan READ.
 $sql = "SELECT * FROM tbl_kontak_2622500021";
