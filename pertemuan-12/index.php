@@ -176,6 +176,10 @@ if (count($errors) > 0) {
             $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
         }
 
+        $_sESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+    }
+
         // Menutup statement.
         mysqli_stmt_close($stmt);
     } else {
