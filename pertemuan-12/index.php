@@ -165,7 +165,23 @@ if (count($errors) > 0) {
             $pesan
         );
 
+// Menjalankan kueri INSERT.
+        if (mysqli_stmt_execute($stmt)) {
+            // Menyimpan status validasi berhasil ke dalam session.
+            $_SESSION["status_validasi"] = "Data kontak berhasil disimpan.";
+       
+            unset($_SESSION["form_errors"]);
+            unset($_SESSION["old_input"]);
+        } else {
+            $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
+        }
 
+        // Menutup statement.
+        mysqli_stmt_close($stmt);
+    } else {
+        // Menyimpan kesalahan persiapan statement ke dalam session.
+        $_SESSION["form_errors"] = ["Terjadi kesalahan saat menyiapkan kueri."];
+    }
     header("Location: index.php#contact");
     exit; 
 }
