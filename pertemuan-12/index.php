@@ -88,17 +88,20 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
    // Validasi tanggal.
    $tanggalValid = false;
    
-   if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+   if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
     $bagianTanggal = explode("-", $tanggal);
 
-   $tanggalValid = checkdate(
-       (int) ($bagianTanggal[1]),
-       (int) ($bagianTanggal[2]),
-       (int) ($bagianTanggal[0])
-   );
+    $tanggalValid = checkdate(
+        (int) ($bagianTanggal[1]),
+        (int) ($bagianTanggal[2]),
+        (int) ($bagianTanggal[0])
+    );
 
-if (!$tanggalValid) {
-    $errors[] = "Tanggal kunjungan tidak valid.'";
+    if (!$tanggalValid) {
+        $errors[] = "Tanggal kunjungan tidak valid.";
+    }
+} else {
+    $errors[] = "Format tanggal kunjungan tidak valid.";
 }
 
         // validasi jenis pesan.
@@ -107,8 +110,8 @@ if (!$tanggalValid) {
     }
     
     // Validasi topik yang diminati.
-    if (count($minat) === 0) {
-        $errors[] = "Setidaknya satu topik yang diminati harus dipilih.";
+    if (count($minatValid) === 0) {
+        $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
     }
 
     // Validasi program studi.
@@ -181,11 +184,12 @@ if (count($errors) > 0) {
     }
 
         // Menutup statement.
-        mysqli_stmt_close($stmt);
-    } else {
-        $_SESSION["old_input"] = $oldInput;
-        "Kueri penyimpanan data gagal disiapkan.";
-        ];
+      if ($stmt) {
+    mysqli_stmt_close($stmt);
+} else {
+    $_SESSION["form_errors"] = [
+        "Kueri penyimpanan data gagal disiapkan."
+    ];
 
       $SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
@@ -196,6 +200,7 @@ if (count($errors) > 0) {
     header("Location: index.php#contact");
     exit;
     }
+ 
 
 // P12: Mengambil pesan semntara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
@@ -210,18 +215,18 @@ unset($_SESSION["old_input"]);
 
     // P6: PHP dasar dan Pemrograman sisi peladen
     // Bagian 1: Vaariabel dan kostanta
-    $nim = "2622500021";
-    $namaMahasiswa = "Liristiari";
-    $programStudi = "Sistem Informasi";
-    $tahunAkademik = "2026/2027";
-    $semester = 1;
-    $ipk = 4.00;
-    $statusAktif = true;
-    $catatanTambahan = null;
+  $nim = "2622500021";
+$namaMahasiswa = "Liristiari";
+$programStudi = "Sistem Informasi";
+$tahunAkademik = "2026/2027";
+$semester = 1;
+$ipk = 4.00;
+$statusAktif = true;
+$catatanTambahan = null;
 
-    const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-    const PROFIL_GITHUB = "satpamal";
-    
+const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+const PROFIL_GITHUB = "satpamal";
+
     // Bagian 2: Operator
     $batasSemester = 8;
     $sisaSemester = $batasSemester - $semester;
