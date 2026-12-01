@@ -11,12 +11,12 @@ require_once("koneksi.php"); #P11
 $sql = "SELECT * FROM tbl_kontak_2622500021";
 $hasil = mysqli_query($koneksi, $sql);
 
-// P11: Memeriksa kebrhaasilan kueri SELECT
+// P11: Memeriksa kebrhaasilan kueri SELECT.
 if (!$hasil) {
     die("kueri gagal dijalankan.");
 }
 
-// P11: Mengambil hasil kueri sebagai larik asosiatif
+// P11: Mengambil hasil kueri sebagai larik asosiatif.
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
@@ -27,7 +27,49 @@ echo "<pre>";
 var_dump($dataKontak);
 echo "</pre>";
 
-// P7: Memproses data formulir dan menyimpannya ke dalam session
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    // Pemrosesan data formulir dilakukan di dalam blok ini. 
+}
+
+// Mengambil data teks dari formulir.
+    $nama = trim((string) ($_POST["nama"] ?? ""));
+    
+    $email = trim((string) ($_POST["email"] ?? ""));
+    $semesterForm = trim((string) ($_POST["semester"] ?? ""));
+    $tanggal = trim((string) ($_POST["tanggal"] ?? ""));
+    $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
+    $prodi = trim((string) ($_POST["prodi"] ?? ""));
+    $minat = $_POST["minat"] ?? [];
+    $pesan = trim((string) ($_POST["pesan"] ?? ""));
+
+    // Validasi data formulir.
+    if (empty($nama)) {
+        $errors[] = "Nama harus diisi.";
+    }
+    if (empty($email)) {
+        $errors[] = "Email harus diisi.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Format email tidak valid.";
+    }
+    if (empty($semesterForm)) {
+        $errors[] = "Semester harus diisi.";
+    } elseif (!is_numeric($semesterForm) || (int)$semesterForm < 1 || (int)$semesterForm > 14) {
+        $errors[] = "Semester harus berupa angka antara 1 hingga 14.";
+    }
+    if (empty($tanggal)) {
+        $errors[] = "Tanggal kunjungan harus diisi.";
+    }
+    if (empty($jenisPesan)) {
+        $errors[] = "Jenis pesan harus dipilih.";
+    }
+    if (empty($prodi)) {
+        $errors[] = "Program studi harus dipilih.";
+    }
+    if (empty($pesan)) {
+        $errors[] = "Pesan harus diisi.";
+    }
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $nama = trim((string) ($_POST["nama"] ?? ""));
     $email = trim((string) ($_POST["email"] ?? ""));
