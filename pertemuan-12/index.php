@@ -196,6 +196,7 @@ if (count($errors) > 0) {
     }
    }
     
+   if ($_SERVER['REQUEST_METHOD'] === "POST")
     //Mengarahkan kembali browser ke halaman GET.
     header("Location: index.php#contact");
     exit;
