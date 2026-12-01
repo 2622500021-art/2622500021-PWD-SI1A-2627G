@@ -62,31 +62,50 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         ? trim($_POST["pesan"])
         : "";
 
-    // Validasi data formulir.
-    if (empty($nama)) {
-        $errors[] = "Nama harus diisi.";
+    // Validasi nama.
+    if (sterlen($nama) < 3 || strlen($nama) > 50) {
+        $errors[] = "Nama harus memiliki panjang antara 3 hingga 50 karakter.";
     }
-    if (empty($email)) {
-        $errors[] = "Email harus diisi.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+// Validasi email.
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = "Format email tidak valid.";
-    }
-    if (empty($semesterForm)) {
-        $errors[] = "Semester harus diisi.";
-    } elseif (!is_numeric($semesterForm) || (int)$semesterForm < 1 || (int)$semesterForm > 14) {
+    }    
+
+    // Validasi semester.
+    $semesterForm = filter_var($semesterForm, FILTER_VALIDATE_INT);
+        
+        
+        if ($semesterForm === false || $semesterForm < 1 || $semesterForm > 14) {
         $errors[] = "Semester harus berupa angka antara 1 hingga 14.";
+
+   // Validasi tanggal.
+   $bagianTanggal = explode("-", $tanggal);
+
+   $tanggalValid = checkdate
+   (int) ($bagianTanggal[1],
+   (int) ($bagianTanggal[2],  
+    (int) ($bagianTanggal[0];
+    );
+  }
+
+        // validasi jenis pesan.
+    if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
+        $errors[] = "Jenis pesan tidak valid.";
     }
-    if (empty($tanggal)) {
-        $errors[] = "Tanggal kunjungan harus diisi.";
+    
+    // Validasi topik yang diminati.
+    if (coun($minat) === 0) {
+        $errors[] = "Setidaknya satu topik yang diminati harus dipilih.";
     }
-    if (empty($jenisPesan)) {
-        $errors[] = "Jenis pesan harus dipilih.";
+
+    // Validasi program studi.
+    if (!in_array($prodi, ["SI", "TI"], true)) {
+        $errors[] = "Program studi tidak valid.";
     }
-    if (empty($prodi)) {
-        $errors[] = "Program studi harus dipilih.";
-    }
-    if (empty($pesan)) {
-        $errors[] = "Pesan harus diisi.";
+
+    // Validasi pesan.
+    if (strlen($pesan) === 0 || strlen($pesan) > 300) {
+        $errors[] = "Pesan harus memiliki panjang antara 1 hingga 300 karakter.";
     }
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $nama = trim((string) ($_POST["nama"] ?? ""));
