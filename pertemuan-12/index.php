@@ -140,12 +140,31 @@ if (count($errors) > 0) {
    unset($_SESSION["status_validasi"]);
 } else {
 
+
+    // Mengabungkan pilihan minat menjadi satu teks.
+    $minatTeks = implode(", ", $minat);
+
     // Menyiapkan kueri INSERT. 
     $sqlInsert = "INSERT INTO tbl_kontak_2622500021 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan) 
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
-    // Mengabungkan pilihan minat menjadi satu teks.
-    $minatTeks = implode(", ", $minat);
+    $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+    if ($stmt) {
+        // Mengikat nilai ke parameter kueri.
+        mysqli_stmt_bind_param(
+            $stmt,
+            "ssisssss",
+            $nama,
+            $email,
+            $semesterValid,
+            $tanggal,
+            $jenisPesan,
+            $minat,
+            $prodi,
+            $pesan
+        );
+
 
     header("Location: index.php#contact");
     exit; 
