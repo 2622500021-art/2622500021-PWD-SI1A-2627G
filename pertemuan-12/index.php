@@ -200,12 +200,12 @@ if (count($errors) > 0) {
     }
    }
     
-   if ($_SERVER['REQUEST_METHOD'] === "POST")
+   if ($_SERVER['REQUEST_METHOD'] === "POST") {
     //Mengarahkan kembali browser ke halaman GET.
     header("Location: index.php#contact");
     exit;
-    }
- 
+}
+
 
 // P12: Mengambil pesan semntara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
