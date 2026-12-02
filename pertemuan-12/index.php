@@ -29,9 +29,9 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 }
 
 // Mengambil data teks dari formulir.
-    $nama = is_string($_POST["nama"] ?? null)
-        ? trim($_POST["nama"])
-        : "";
+$nama = is_string($_POST["nama"] ?? null)
+    ? trim($_POST["nama"])
+    : "";
 
         $email = is_string($_POST["email"] ?? null)
         ? trim($_POST["email"])
@@ -82,20 +82,24 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $semesterForm = filter_var($semesterForm, FILTER_VALIDATE_INT);
         
         
-        if ($semesterForm === false || $semesterForm < 1 || $semesterForm > 14) {
-        $errors[] = "Semester harus berupa angka antara 1 hingga 14.";
-
+       if ($semesterForm === false || $semesterForm < 1 || $semesterForm > 14) {
+    $errors[] = "Semester harus berupa angka antara 1 hingga 14.";
+    
    // Validasi tanggal.
    $tanggalValid = false;
    
-   if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
+  if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
     $bagianTanggal = explode("-", $tanggal);
-
-    $tanggalValid = checkdate(
-        (int) ($bagianTanggal[1]),
-        (int) ($bagianTanggal[2]),
-        (int) ($bagianTanggal[0])
-    );
+    if (count($bagianTanggal) === 3) {
+        $tanggalValid = checkdate(
+            (int) ($bagianTanggal[1]),
+            (int) ($bagianTanggal[2]),
+            (int) ($bagianTanggal[0])
+        );
+    } else {
+        $tanggalValid = false;
+    }
+   }
 
     if (!$tanggalValid) {
         $errors[] = "Tanggal kunjungan tidak valid.";
@@ -111,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     
     // Validasi topik yang diminati.
     if (count($minatValid) === 0) {
-        $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
+    $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
     }
 
     // Validasi program studi.
@@ -155,18 +159,18 @@ if (count($errors) > 0) {
 
     if ($stmt) {
         // Mengikat nilai ke parameter kueri.
-        mysqli_stmt_bind_param(
-            $stmt,
-            "ssisssss",
-            $nama,
-            $email,
-            $semesterValid,
-            $tanggal,
-            $jenisPesan,
-            $minat,
-            $prodi,
-            $pesan
-        );
+       mysqli_stmt_bind_param(
+    $stmt,
+    "ssisssss",
+    $nama,
+    $email,
+    $semesterForm,      
+    $tanggal,
+    $jenisPesan,
+    $minatTeks,    
+    $prodi,
+    $pesan
+);
 
 // Menjalankan kueri INSERT.
         if (mysqli_stmt_execute($stmt)) {
@@ -179,7 +183,7 @@ if (count($errors) > 0) {
             $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
         }
 
-        $_sESSION["old_input"] = $oldInput;
+        $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
     }
 
@@ -191,7 +195,7 @@ if (count($errors) > 0) {
         "Kueri penyimpanan data gagal disiapkan."
     ];
 
-      $SESSION["old_input"] = $oldInput;
+      $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     }
    }
@@ -206,7 +210,7 @@ if (count($errors) > 0) {
 // P12: Mengambil pesan semntara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? null;
-$soldInput = $_SESSION["old_input"] ?? [];
+$oldInput = $_SESSION["old_input"] ?? [];
 
 // P12: Menghapus pesan sementara agar hanya tampil satu kali.
 unset($_SESSION["form_errors"]);
