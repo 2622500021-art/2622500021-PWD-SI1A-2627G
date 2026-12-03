@@ -1,56 +1,308 @@
-# Pertemuan 6 (P6) - PHP Dasar dan Pemrograman Sisi Peladen
+📝 README — Pertemuan 6
 
-Mata Kuliah: Pemrograman Web Dasar (IS205) | Semester Gasal 2026/2027
-Nama / NIM: Liristiari / 26225000021
+PHP Dasar dan Pemrograman Sisi Peladen
 
-## Cara Menjalankan
-1. Buka Laragon, klik *Mulai Semua* (Start All), pastikan Apache dan MySQL berstatus "mulai".
-2. Proyek berada di document root: 
+Nama: Liristiari
+NIM: 2622500021
+Mata Kuliah: Pemrograman Web Dasar
+Tanggal: 3 Desember 2026
 
-https://github.com/2622500021-art/2622500021-PWD-SI1A-2627G
-3. Buka https://github.com/2622500021-art/2622500021-PWD-SI1A-2627G
+Pada pertemuan ke-6 ini, saya belajar cara kerja PHP sebagai bahasa pemrograman sisi peladen, sintaks dasar PHP, variabel, konstanta, tipe data, operator, percabangan, perulangan, serta menerapkannya untuk menghasilkan konten dinamis pada halaman web.
 
-## Kondisi Awal (B.1 - B.4)
-- Berkas P5 yang disalin: index.html (diubah menjadi index.php), style.css, script.js, img/foto-profil.jpg
-- Lokasi proyek: 
-C:https://github.com/2622500021-art/2622500021-PWD-SI1A-2627G
+ 
 
-- Layanan berjalan: Apache httpd-2.4.54 (port 80) dan MySQL 8.0.30 (port 3306), keduanya berstatus "mulai"
-- index.html diubah menjadi index.php: sudah (di folder pertemuan-06 hanya ada index.php, tidak ada index.html)
-- Alamat akses: https://github.com/2622500021-art/2622500021-PWD-SI1A-2627G
-- Hasil: halaman profil berhasil tampil melalui localhost.
+## Tahap Persiapan & Verifikasi Artefak
 
-## Log Pengujian per Tahap
+Apa yang saya lakukan:
 
-| Tahap | Kode / perubahan | Hasil aktual | Commit |
-|---|---|---|---|
-| C.1-C.4 Tag PHP, komentar, echo/print, HTML statis vs PHP | potongan uji sementara | [ISI: dikerjakan atau tidak; tulis hasil yang benar-benar dilihat] | - |
-| D.1 Variabel | $nim = "2622500051", $namaMahasiswa = "Serin Ariestia Rafka", $programStudi = "SI", $tahunAkademik = "2026/2027", $semester = 2, $ipk = 3.75, $statusAktif = true, $catatanTambahan = null | Halaman tampil tanpa galat PHP | [ISI] |
-| D.2 Konstanta | NAMA_MATA_KULIAH, PROFIL_GITHUB | Halaman tampil tanpa galat PHP | [ISI] |
-| D.4 Tampil variabel/konstanta | paragraf Selamat Datang | Tampil: "Halo, saya Serin Ariestia Rafka. Saya sedang mempelajari mata kuliah Pemrograman Web Dasar pada tahun akademik 2026/2027." Tautan GitHub: [ISI SETELAH DIKLIK] | [ISI] |
-| E.1 Aritmetika | $sisaSemester = $batasSemester - $semester | Tampil "Sisa semester hingga batas: 6" | [ISI] |
-| E.2-E.3 Perbandingan & logika | $semesterValid, $statusSemester | Dengan semester 2: "Sesuai rentang". Uji semester 9: [ISI SETELAH DIUJI] | [ISI] |
-| F.1 if-elseif-else | $keteranganSemester | Semester 2: "Semester: 2 (Semester awal)". Uji 4 dan 7: [ISI SETELAH DIUJI] | [ISI] |
-| F.2 Ternary | $namaProdi, status aktif | Tampil "Program Studi: Sistem Informasi (SI)" dan "Status mahasiswa: Aktif". Uji TI/false: [ISI SETELAH DIUJI] | [ISI] |
-| F.3 switch | $fokusProgramStudi | Tampil "Fokus program studi: Sistem informasi dan proses bisnis". Uji TI dan MI: [ISI SETELAH DIUJI] | [ISI] |
-| G.1 for | 5 target belajar | Tampil 5 butir, dari "Target belajar ke-1: Memahami sintaks dasar PHP." sampai "ke-5: Belum dipetakan" | [ISI] |
-| G.2 while | Semester 1-3 | Tampil Semester 1, Semester 2, Semester 3 | [ISI] |
-| H.1 number_format | IPK | Tampil "IPK: 3,75" | [ISI] |
-| H.2 NULL | === null | Tampil "Catatan tambahan: Belum ada". Uji dengan teks: [ISI SETELAH DIUJI] | [ISI] |
-| H.3 date() | footer tahun dinamis | [ISI SETELAH DILIHAT DI FOOTER] | [ISI] |
-| H.4 <?= ?> | tautan GitHub, footer | [ISI SETELAH DIUJI] | [ISI] |
-| I. action formulir | action="index.php" | [ISI SETELAH DIPERIKSA] | [ISI] |
+1. Menyalin seluruh berkas dari folder  pertemuan-05  ke folder  pertemuan-06 
+2. Mengubah nama berkas utama dari  index.html  menjadi  index.php 
+3. Membuka Laragon → menyalakan layanan Apache
+4. Membuka halaman di peramban melalui  localhost/.../pertemuan-06/  → memastikan halaman dapat diakses
 
-## Galat yang Ditemukan dan Perbaikannya
-1. *ERR_CONNECTION_REFUSED* di Chrome: Apache belum berjalan. Diperbaiki dengan klik "Mulai Semua" di Laragon; setelah itu halaman dapat dibuka.
-2. *Halaman masih tampil versi P5*: alamat memakai /pwd/ sehingga membuka salinan lama. Diperbaiki dengan memakai alamat 
-https://github.com/2622500021-art/2622500021-PWD-SI1A-2627G
+Perintah Git:
 
-3. *Foto profil tidak tampil*: atribut src tertulis img/foto-profil.jpeg padahal berkas bernama fotoi.jpg. Diperbaiki menjadi 
+bash
 
-## Pengujian Hasil Akhir
-- Seluruh keluaran PHP, percabangan, dan perulangan diperiksa di localhost: [ISI: sudah / belum]
-- Hasil: [ISI SETELAH PENGUJIAN AKHIR]
+git add .
+git commit -m "P06-01: Salin artefak P5 ke P6, ubah index.html menjadi index.php, verifikasi awal"
+git push
 
-## Repositori GitHub
-URL: https://github.com/2622500021-art/2622500021-PWD-SI1A-2627G
+ 
+
+ 
+
+## Tahap Mengenal Sintaks Dasar PHP
+
+Apa yang saya lakukan:
+
+1. Menyisipkan kode uji PHP di bagian awal  <body>  pada  index.php :
+php
+
+<?php echo "PHP berhasil dijalankan."; ?>
+
+ 
+2. Membuka halaman melalui peramban → memastikan teks muncul
+3. Memeriksa kode sumber — kode PHP tidak terlihat, hanya hasilnya
+4. Menghapus kode uji setelah berhasil
+
+Perintah Git:
+
+bash
+
+git add index.php
+git commit -m "P06-02: Uji eksekusi PHP, pahami tag pembuka-penutup dan echo"
+git push
+
+ 
+
+ 
+
+## Tahap Variabel, Konstanta & Tipe Data
+
+Apa yang saya lakukan:
+
+1. Menambahkan blok PHP di bagian paling atas berkas:
+php
+
+<?php
+// Variabel
+$nim = "2622500021";
+$namaMahasiswa = "Liristiari";
+$programStudi = "SI";
+$tahunAkademik = "2026/2027";
+$semester = 2;
+$ipk = 3.75;
+$statusAktif = true;
+$catatanTambahan = null;
+
+// Konstanta
+const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
+const PROFIL_GITHUB = "satpamal";
+?>
+
+ 
+2. Memastikan tidak ada pesan error saat halaman dimuat
+
+Perintah Git:
+
+bash
+
+git add index.php
+git commit -m "P06-03: Deklarasi variabel dan konstanta lengkap"
+git push
+
+ 
+
+ 
+
+## Tahap Menampilkan Data Dinamis ke Halaman
+
+Apa yang saya lakukan:
+
+1. Di bagian beranda, menampilkan informasi mahasiswa:
+php
+
+<p>Halo, saya <strong><?php echo $namaMahasiswa; ?></strong>.
+Saya sedang mempelajari matakuliah <strong><?= NAMA_MATA_KULIAH; ?></strong>
+pada tahun akademik <?= $tahunAkademik; ?>.</p>
+ 
+2. Menggunakan konstanta untuk tautan GitHub:
+php
+  
+<a target="_blank" href="https://github.com/<?= PROFIL_GITHUB ?>">profil GitHub saya</a>
+ 
+3. Memeriksa — nama, mata kuliah, tahun akademik, dan tautan GitHub tampil dengan benar
+ 
+Perintah Git:
+ 
+bash
+  
+git add index.php
+git commit -m "P06-04: Tampilkan variabel dan konstanta pada halaman profil"
+git push
+ 
+ 
+ 
+ ## Tahap Operator Aritmetika, Perbandingan & Logika
+ 
+Apa yang saya lakukan:
+ 
+1. Menambahkan perhitungan sisa semester:
+php
+  
+$batasSemester = 8;
+$sisaSemester = $batasSemester - $semester;
+ 
+2. Menampilkan hasil di bagian Tentang Saya:
+php
+  
+<p>Sisa semester hingga batas: <?php echo $sisaSemester; ?></p>
+ 
+3. Menambahkan pemeriksaan rentang dan status:
+php
+  
+$semesterValid = $semester >= 1 && $semester <= $batasSemester;
+$statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Di luar rentang";
+ 
+4. Menampilkan hasil pemeriksaan:
+php
+  
+<p>Pemeriksaan rentang semester: <?php echo $statusSemester; ?></p>
+ 
+ 
+Perintah Git:
+ 
+bash
+  
+git add index.php
+git commit -m "P06-05: Terapkan operator aritmetika, perbandingan, logika, dan ternary"
+git push
+ 
+ 
+ 
+ 
+## Tahap Percabangan if-elseif-else & switch-case
+ 
+Apa yang saya lakukan:
+ 
+1. Menambahkan percabangan untuk keterangan semester:
+php
+  
+if ($semester < 3) {
+    $keteranganSemester = "Semester awal";
+} elseif ($semester <= 6) {
+    $keteranganSemester = "Semester menengah";
+} else {
+    $keteranganSemester = "Semester akhir";
+}
+ 
+2. Menambahkan operator ternary untuk nama prodi dan status:
+php
+  
+$namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : "Teknik Informatika";
+$statusTeks = $statusAktif ? "Aktif" : "Tidak aktif";
+ 
+3. Menambahkan struktur switch-case untuk fokus program studi:
+php
+  
+switch ($programStudi) {
+    case "SI":
+        $fokusProgramStudi = "Sistem informasi dan proses bisnis";
+        break;
+    case "TI":
+        $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
+        break;
+    default:
+        $fokusProgramStudi = "Belum ditentukan";
+}
+ 
+4. Menampilkan semua hasil di bagian Profil Singkat
+ 
+Perintah Git:
+ 
+bash
+  
+git add index.php
+git commit -m "P06-06: Terapkan percabangan if-elseif-else, ternary, dan switch-case"
+git push
+ 
+ 
+ 
+ 
+## Tahap Perulangan for & while
+ 
+Apa yang saya lakukan:
+ 
+1. Mengganti daftar Target Belajar yang statis menjadi menggunakan perulangan  for :
+php
+  
+<h3>Target Belajar (Perulangan for)</h3>
+<ol>
+<?php
+for ($i = 1; $i <= 5; $i++) {
+    echo "<li>";
+    switch ($i) {
+        case 1: echo "Memahami sintaks dasar PHP."; break;
+        case 2: echo "Menggunakan variabel dan konstanta."; break;
+        case 3: echo "Menerapkan operator dan percabangan."; break;
+        case 4: echo "Menggunakan perulangan for dan while."; break;
+        default: echo "Belum dipetakan."; break;
+    }
+    echo "</li>";
+}
+?>
+</ol>
+ 
+2. Menambahkan daftar Semester menggunakan perulangan  while :
+php
+  
+<h3>Semester (Perulangan while):</h3>
+<?php
+$nomorSemester = 1;
+while ($nomorSemester <= 3) {
+    echo "<li>Semester " . $nomorSemester . "</li>";
+    $nomorSemester++;
+}
+?>
+ 
+ 
+Perintah Git:
+ 
+bash
+  
+git add index.php
+git commit -m "P06-07: Terapkan perulangan for untuk target dan while untuk daftar semester"
+git push
+ 
+ 
+ 
+ 
+## Tahap Fungsi Bawaan & Penyesuaian Formulir
+ 
+Apa yang saya lakukan:
+ 
+1. Menampilkan IPK dengan format 2 desimal:
+php
+  
+<p>IPK: <?php echo number_format($ipk, 2); ?></p>
+ 
+2. Menampilkan catatan tambahan dengan pemeriksaan NULL:
+php
+  
+<p>Catatan tambahan: <?php echo $catatanTambahan === null ? "Belum ada" : $catatanTambahan; ?></p>
+ 
+3. Memperbarui tahun di footer menggunakan fungsi  date() :
+php
+  
+<p>&copy; <?= date("Y") ?> <?php echo $namaMahasiswa; ?> [<?= $nim ?>]</p>
+ 
+4. Menyesuaikan atribut  action  pada formulir menjadi  index.php 
+ 
+Perintah Git:
+ 
+bash
+  
+git add index.php
+git commit -m "P06-08: Tambah fungsi number_format, date(), pemeriksaan NULL, dan sesuaikan atribut formulir"
+git push
+ 
+ 
+ 
+ 
+ ## Tahap Pengujian Lengkap & Dokumentasi
+ 
+Apa yang saya lakukan:
+ 
+1. Mengakses halaman melalui  localhost  — semua bagian tampil tanpa error 
+2. Memeriksa variabel, konstanta, perhitungan, percabangan, dan perulangan — hasil sesuai 
+3. Menguji kondisi alternatif dengan mengubah nilai variabel sementara — logika berfungsi benar 
+4. Memperbarui  README.md  dengan seluruh tahapan pengerjaan
+ 
+Perintah Git:
+ 
+bash
+  
+git add README.md
+git commit -m "P06-09: Lengkapi pengujian dan dokumentasi akhir pertemuan 6"
+git push
