@@ -137,13 +137,13 @@ git commit -m "P07-06: Terapkan session dan pola Post-Redirect-Get"
 git push
 
  - Tahap Pengujian Lengkap & Dokumentasi
-1. ✅ Formulir kosong → muncul pesan kesalahan
-2. ✅ Email tidak valid → pesan format email muncul
-3. ✅ Semester 0 atau 15 → pesan rentang semester muncul
-4. ✅ Tidak memilih minat → pesan wajib pilih muncul
-5. ✅ Data lengkap & valid → pesan sukses, data ditampilkan
-6. ✅ Muat ulang halaman setelah kirim → tidak ada peringatan kirim ulang
-7. ✅ Nilai formulir tetap terisi kembali jika ada kesalahan
+1.  Formulir kosong → muncul pesan kesalahan
+2.  Email tidak valid → pesan format email muncul
+3.  Semester 0 atau 15 → pesan rentang semester muncul
+4.  Tidak memilih minat → pesan wajib pilih muncul
+5.  Data lengkap & valid → pesan sukses, data ditampilkan
+6.  Muat ulang halaman setelah kirim → tidak ada peringatan kirim ulang
+7.  Nilai formulir tetap terisi kembali jika ada kesalahan
 8. Memperbarui  README.md  dengan seluruh tahapan
 
 Perintah Git:
@@ -155,3 +155,13 @@ git commit -m "P07-07: Pengujian lengkap, dokumentasi akhir P7"
 git push
 
  
+
+### Kendala
+
+1. Data tidak diterima / galat  Undefined array key "nama"  saat pakai  $_GET  atau  $\_POST  Lupa menambahkan atribut  name  pada elemen input, atau nama tidak persis sama
+
+Solusi: Tambahkan atribut  name  pada setiap input yang dikirim; pastikan penulisan sama persis saat dipanggil di PHP
+
+2. Pesan error muncul di halaman setelah halaman dimuat ulang/dikirim ulang Belum menerapkan pola PRG — browser menanyakan "Kirim ulang formulir?" saat dimuat ulang
+
+Solusi: Terapkan  session_start() , simpan pesan ke  $\_SESSION , lalu  header("Location: ...")  dan hapus pesan setelah ditampilkan sekali

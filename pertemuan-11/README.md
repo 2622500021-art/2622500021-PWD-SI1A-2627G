@@ -150,3 +150,8 @@ var_dump($dataKontak);
       git add .
       git commit -m "Menambahkan ekspor basis data praktikum"
       git push
+
+### kendala
+
+1. Pesan sukses/error hilang saat halaman dimuat ulang Session belum dihapus setelah ditampilkan sekali
+   Solusi: Gunakan  unset($\_SESSION["form_errors"], $\_SESSION["old_input"], $\_SESSION["status_validasi"])  setelah menampilkan pesan

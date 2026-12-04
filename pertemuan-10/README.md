@@ -124,3 +124,10 @@ MataKuliah: Pemrogramman Web Dasar
    git add .
    git commit -m "mengekspor basis data ke berkas SQL"
    git push
+
+### Kendala
+
+1. phpMyAdmin tidak bisa dibuka / halaman tidak ditemukan Layanan MySQL belum berjalan di Laragon, atau alamat yang diketik salah
+   Solusi: Buka Laragon → klik Start All → pastikan tombol Database di Laragon bisa diklik untuk membuka phpMyAdmin
+   2. Bingung membedakan data formulir kontak dengan data profil Semua teks di halaman terlihat seperti "data", padahal hanya yang dikirim dari  <form>  yang perlu disimpan
+      Solusi: Periksa atribut  name  di dalam tag  <form>  — hanya itu yang menjadi data yang dikirim dan perlu disimpan

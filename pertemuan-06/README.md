@@ -1,4 +1,4 @@
-📝 README — Pertemuan 6
+# Pertemuan-06
 
 PHP Dasar dan Pemrograman Sisi Peladen
 
@@ -13,16 +13,12 @@ Pada pertemuan ke-6 ini, saya belajar cara kerja PHP sebagai bahasa pemrograman 
 
 ## Tahap Persiapan & Verifikasi Artefak
 
-Apa yang saya lakukan:
-
 1. Menyalin seluruh berkas dari folder  pertemuan-05  ke folder  pertemuan-06 
 2. Mengubah nama berkas utama dari  index.html  menjadi  index.php 
 3. Membuka Laragon → menyalakan layanan Apache
 4. Membuka halaman di peramban melalui  localhost/.../pertemuan-06/  → memastikan halaman dapat diakses
 
 Perintah Git:
-
-bash
 
 git add .
 git commit -m "P06-01: Salin artefak P5 ke P6, ubah index.html menjadi index.php, verifikasi awal"
@@ -33,8 +29,6 @@ git push
  
 
 ## Tahap Mengenal Sintaks Dasar PHP
-
-Apa yang saya lakukan:
 
 1. Menyisipkan kode uji PHP di bagian awal  <body>  pada  index.php :
 php
@@ -50,7 +44,7 @@ Perintah Git:
 
 bash
 
-git add index.php
+git add .
 git commit -m "P06-02: Uji eksekusi PHP, pahami tag pembuka-penutup dan echo"
 git push
 
@@ -59,8 +53,6 @@ git push
  
 
 ## Tahap Variabel, Konstanta & Tipe Data
-
-Apa yang saya lakukan:
 
 1. Menambahkan blok PHP di bagian paling atas berkas:
 php
@@ -88,7 +80,7 @@ Perintah Git:
 
 bash
 
-git add index.php
+git add .
 git commit -m "P06-03: Deklarasi variabel dan konstanta lengkap"
 git push
 
@@ -97,8 +89,6 @@ git push
  
 
 ## Tahap Menampilkan Data Dinamis ke Halaman
-
-Apa yang saya lakukan:
 
 1. Di bagian beranda, menampilkan informasi mahasiswa:
 php
@@ -118,7 +108,7 @@ Perintah Git:
  
 bash
   
-git add index.php
+git add .
 git commit -m "P06-04: Tampilkan variabel dan konstanta pada halaman profil"
 git push
  
@@ -126,7 +116,6 @@ git push
  
  ## Tahap Operator Aritmetika, Perbandingan & Logika
  
-Apa yang saya lakukan:
  
 1. Menambahkan perhitungan sisa semester:
 php
@@ -155,7 +144,7 @@ Perintah Git:
  
 bash
   
-git add index.php
+git add .
 git commit -m "P06-05: Terapkan operator aritmetika, perbandingan, logika, dan ternary"
 git push
  
@@ -163,60 +152,60 @@ git push
  
  
 ## Tahap Percabangan if-elseif-else & switch-case
- 
-Apa yang saya lakukan:
- 
+
 1. Menambahkan percabangan untuk keterangan semester:
 php
-  
+
 if ($semester < 3) {
     $keteranganSemester = "Semester awal";
 } elseif ($semester <= 6) {
-    $keteranganSemester = "Semester menengah";
+$keteranganSemester = "Semester menengah";
 } else {
-    $keteranganSemester = "Semester akhir";
+$keteranganSemester = "Semester akhir";
 }
+
  
 2. Menambahkan operator ternary untuk nama prodi dan status:
 php
-  
+
 $namaProdi = ($programStudi == "SI") ? "Sistem Informasi" : "Teknik Informatika";
 $statusTeks = $statusAktif ? "Aktif" : "Tidak aktif";
+
  
 3. Menambahkan struktur switch-case untuk fokus program studi:
 php
-  
+
 switch ($programStudi) {
-    case "SI":
-        $fokusProgramStudi = "Sistem informasi dan proses bisnis";
-        break;
-    case "TI":
-        $fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
-        break;
-    default:
-        $fokusProgramStudi = "Belum ditentukan";
+case "SI":
+$fokusProgramStudi = "Sistem informasi dan proses bisnis";
+break;
+case "TI":
+$fokusProgramStudi = "Komputasi dan pengembangan perangkat lunak";
+break;
+default:
+$fokusProgramStudi = "Belum ditentukan";
 }
+
  
 4. Menampilkan semua hasil di bagian Profil Singkat
- 
+
 Perintah Git:
- 
+
 bash
-  
-git add index.php
+
+git add .
 git commit -m "P06-06: Terapkan percabangan if-elseif-else, ternary, dan switch-case"
 git push
+
  
- 
+
  
- 
+
 ## Tahap Perulangan for & while
- 
-Apa yang saya lakukan:
- 
+
 1. Mengganti daftar Target Belajar yang statis menjadi menggunakan perulangan  for :
 php
-  
+
 <h3>Target Belajar (Perulangan for)</h3>
 <ol>
 <?php
@@ -251,7 +240,7 @@ Perintah Git:
  
 bash
   
-git add index.php
+git add .
 git commit -m "P06-07: Terapkan perulangan for untuk target dan while untuk daftar semester"
 git push
  
@@ -259,12 +248,10 @@ git push
  
  
 ## Tahap Fungsi Bawaan & Penyesuaian Formulir
- 
-Apa yang saya lakukan:
- 
+
 1. Menampilkan IPK dengan format 2 desimal:
 php
-  
+
 <p>IPK: <?php echo number_format($ipk, 2); ?></p>
  
 2. Menampilkan catatan tambahan dengan pemeriksaan NULL:
@@ -292,8 +279,6 @@ git push
  
  ## Tahap Pengujian Lengkap & Dokumentasi
  
-Apa yang saya lakukan:
- 
 1. Mengakses halaman melalui  localhost  — semua bagian tampil tanpa error 
 2. Memeriksa variabel, konstanta, perhitungan, percabangan, dan perulangan — hasil sesuai 
 3. Menguji kondisi alternatif dengan mengubah nilai variabel sementara — logika berfungsi benar 
@@ -303,6 +288,12 @@ Perintah Git:
  
 bash
   
-git add README.md
+git add .
 git commit -m "P06-09: Lengkapi pengujian dan dokumentasi akhir pertemuan 6"
 git push
+
+### Kendala
+
+1. Halaman menampilkan kode PHP mentah, bukan hasil eksekusi Berkas masih bernama  index.html  atau Laragon/Apache belum berjalan
+   Solusi: Ubah nama berkas menjadi  index.php  dan pastikan Laragon + Apache sudah berjalan, akses lewat  localhost/...  bukan buka langsung dari folder
+2. Galat:  syntax error, unexpected end of file  Lupa menutup tag  ?>  atau kurang kurung kurawal  { }  pada percabangan Solusi: Periksa setiap pasangan  { }  dan pastikan blok kode tertutup dengan benar

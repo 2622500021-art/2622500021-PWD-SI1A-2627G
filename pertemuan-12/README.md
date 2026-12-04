@@ -117,3 +117,10 @@ Pada P12, Saya belajar cara menyimpan data formulir ke dalam basis data MySQLi P
   3. Mengecek di phpMyAdmin - data baru bertambah
   4. Mengekspor database ke berkas  db_pwd_2622500021.sql 
   5. Memperbarui berkas  README.md
+
+  ### Kendala
+
+1. Setelah dikirim, halaman masih menampilkan formulir kosong, tidak ada pesan apa pun Lupa menerapkan PRG — tidak ada redirect, atau session belum dijalankan
+   Solusi: Tambahkan  session_start()  di paling atas, simpan pesan ke session, lalu  header("Location: ...#contact"); exit;
+2. Pesan sukses/error hilang saat halaman dimuat ulang Session belum dihapus setelah ditampilkan sekali
+   Solusi: Gunakan  unset($\_SESSION["form_errors"], $\_SESSION["old_input"], $\_SESSION["status_validasi"])  setelah menampilkan pesan

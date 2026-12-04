@@ -1,7 +1,5 @@
 # Pertemuan-05
 
-📝 README — Pertemuan 5
-
 JavaScript Dasar, DOM, Event, dan Validasi Sisi Klien
 
 Nama: Liristiari
@@ -13,13 +11,7 @@ Pada P5 ini mempelajari peran JavaScript sebagai bahasa pemrograman sisi klien, 
 
  
 
-🛠️ TAHAPAN PENGERJAAN
-
- 
-
 ## Tahap Menyiapkan Artefak P4 sebagai Baseline P5
-
-Apa yang saya lakukan:
 
 1. Membuat direktori  pertemuan-05/ 
 2. Menyalin berkas dari P4 ke direktori P5:
@@ -44,8 +36,6 @@ git push
  
 
 ## Tahap Menyiapkan JavaScript Eksternal
-
-Apa yang saya lakukan:
 
 1. Membuat berkas baru  script.js  di folder  pertemuan-05/ 
 2. Menambahkan kode uji di  script.js :  console.log("script.js berhasil dijalankan."); 
@@ -72,7 +62,6 @@ git push
 
 ## Tahap Mengakses Elemen dengan DOM
 
-Apa yang saya lakukan:
 Di dalam  script.js , memilih elemen yang akan digunakan:
 
 javascript
@@ -89,8 +78,6 @@ Memverifikasi melalui Console DevTools — elemen berhasil terpilih, bukan  nul
 
 Perintah Git:
 
-bash
-
 git add .
 git commit -m "P05-03: Pilih elemen kunci menggunakan getElementById dan simpan referensi"
 git push
@@ -100,8 +87,6 @@ git push
  
 
 # Tahap Menambahkan Tombol Navigasi Responsif
-
-Apa yang saya lakukan:
 
 1. Membuka  index.html , di bagian navigasi menambahkan tombol hamburger:
 html
@@ -125,8 +110,6 @@ git push
 
 ## Tahap Event Click & Navigasi Responsif
 
-Apa yang saya lakukan:
-
 1. Menambahkan penanganan event  click  pada tombol navigasi:
 javascript
 
@@ -149,8 +132,6 @@ git push
 
 ## Tahap Event Submit & Pencegahan Pengiriman Bawaan
 
-Apa yang saya lakukan:
-
 1. Menambahkan penanganan event  submit  pada formulir:
 javascript
 
@@ -160,7 +141,7 @@ formFeedback.textContent = "Form sedang diproses...";
 });
 
  
-2. Menguji: klik Kirim — halaman tidak berpindah, pesan muncul ✅
+2. Menguji: klik Kirim — halaman tidak berpindah, pesan muncul
 
 Perintah Git:
 
@@ -176,7 +157,6 @@ git push
 
 ## Tahap Validasi Formulir Sisi Klien
 
-Apa yang saya lakukan:
 Melengkapi penanganan submit dengan pemeriksaan setiap kolom:
 
 javascript
@@ -250,8 +230,6 @@ git push
 
 ## Tahap Event Input & Reset untuk Umpan Balik
 
-Apa yang saya lakukan:
-
 1. Event  input  — hapus pesan saat pengguna mulai mengetik ulang:
 javascript
 
@@ -282,7 +260,6 @@ git push
 
 ## Tahap Pengujian Lengkap & Dokumentasi
 
-Apa yang saya lakukan:
 Melakukan berbagai skenario pengujian:
 
 Skenario Hasil yang Diharapkan Hasil Aktual
@@ -300,12 +277,16 @@ Memperbarui  README.md  lengkap dengan seluruh tahapan dan hasil pengujian.
 
 Perintah Git:
 
-bash
-
-git add README.md
+git add .
 git commit -m "P05-09: Lengkapi pengujian berbagai skenario dan dokumentasi akhir P5"
 git push
 
  
 
  
+
+### Kendala
+
+1. Pesan  console.log()  tidak muncul di peramban Berkas  script.js  belum terhubung dengan benar atau letak tag  <script>  salah
+   Solusi: Memastikan tag  <script src="script.js"></script>  diletakkan sebelum  </body> , periksa nama berkas sesuai huruf besar-kecil
+2. Klik tombol navigasi tidak merespons Salah ketik nilai  id  saat memilih elemen, atau lupa menambahkan event listener Solusi: Periksa nama  id  di HTML dan kode JavaScript — harus persis sama; pastikan ada  .addEventListener("click", ...)
