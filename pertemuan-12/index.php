@@ -24,9 +24,9 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
+$oldInput = [];
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    // Pemrosesan data formulir dilakukan di dalam blok ini. 
-}
+    }// Pemrosesan data formulir dilakukan di dalam blok ini. 
 
 // Mengambil data teks dari formulir.
 $nama = is_string($_POST["nama"] ?? null)
@@ -96,12 +96,13 @@ $nama = is_string($_POST["nama"] ?? null)
             (int) ($bagianTanggal[2]),
             (int) ($bagianTanggal[0])
         );
-    } else {
-        $tanggalValid = false;
+    } 
+    else {
+        $errors[] = "Format tanggal kunjungan tidak valid. Gunakan format YYYY-MM-DD.";
     }
-   }
+    }
 
-    if (!$tanggalValid) {
+    if (!$tanggalValid && empty($errors)) {
         $errors[] = "Tanggal kunjungan tidak valid.";
     }
 } else {
@@ -109,13 +110,13 @@ $nama = is_string($_POST["nama"] ?? null)
 }
 
         // validasi jenis pesan.
-    if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
+  if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
         $errors[] = "Jenis pesan tidak valid.";
     }
-    
+
     // Validasi topik yang diminati.
     if (count($minatValid) === 0) {
-    $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
+        $errors[] = "Pilih setidaknya satu topik yang diminati.";
     }
 
     // Validasi program studi.
