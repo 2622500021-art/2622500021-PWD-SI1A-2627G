@@ -1,9 +1,6 @@
 <?php
 session_start(); #P12
 
-const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "satpamal";
-
 require_once("fungsi.php");
 require_once("koneksi.php"); #P11
 
