@@ -1,5 +1,8 @@
 
 <?php
+const NAMA_MATA_KULIAH = "Pemrograman Web Dinamis";
+const PROFIL_GITHUB = "Liristiari";
+
 session_start(); #P12
 require_once("fungsi.php");
 require_once("koneksi.php"); #P11
@@ -39,11 +42,11 @@ $idValid = filter_var(
 if ($idValid === false) {
     $pesanEdit = "ID data tidak valid.";
 } else {
-
     // Proses pengambilan satu record bedasarkan ID.
+}
+
     // P13: Mengambil satu record bedasarkan ID.
     $sqlEdit = "SELECT * FROM tbl_kontak_2622500021 WHERE id = ?";
-}
 
     $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
 
@@ -58,12 +61,13 @@ if ($idValid === false) {
             $pesanEdit = "Kueri pengambilan data gagal dijalankan.";
         } else {
             $hasilEdit = mysqli_stmt_get_result($stmtEdit);
-        
+        }
         if ($hasilEdit == false) {
             $pesanEdit = "hasil pengambilan data gagal dibaca.";
         } else {
             // Mengambil dan memeriksa record.
             $dataEdit = mysqli_fetch_assoc($hasilEdit);
+        }
             if ($dataEdit === null) {
                 $pesanEdit = "Data dengan ID tersebut tidak ditemukan.";
             } else {
@@ -71,8 +75,7 @@ if ($idValid === false) {
             }
             mysqli_free_result($hasilEdit);
             mysqli_stmt_close($stmtEdit);
-        }
-        }
+        
 
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
@@ -263,8 +266,6 @@ $ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
 
-const NAMA_MATA_KULIAH = "Pemrograman Web Dinamis";
-const PROFIL_GITHUB = "Liristiari";
 
 // Bagian 2: Operator
 $batasSemester = 8;
