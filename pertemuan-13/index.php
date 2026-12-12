@@ -40,11 +40,12 @@ $idValid = filter_var(
 if ($idValid === false) {
     $pesanEdit = "ID data tidak valid.";
 } else {
+
     // Proses pengambilan satu record bedasarkan ID.
+    // P13: Mengambil satu record bedasarkan ID.
+    $sqlEdit = "SELECT * FROM tbl_kontak_2622500021 WHERE id = ?";
 }
 
-    // Mencari data kontak berdasarkan ID.
-    $sqlEdit = "SELECT * FROM tbl_kontak_2622500021 WHERE id = ?";
     $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
 
    if (!$stmtEdit) {
@@ -126,6 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus memiliki panjang antara 3 hingga 50 karakter.";
     }
+
 
     // Validasi email.
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
