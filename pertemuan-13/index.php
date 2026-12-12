@@ -14,7 +14,6 @@ if (!$hasil) {
 }
 
 // P11: Mengambil hasil kueri sebagai larik asosiatif.
-
 $dataKontak = [];
 while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
@@ -249,8 +248,10 @@ unset($_SESSION["old_input"]);
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Menentukan sumber nilai awal formulir
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+// Mengubah data minat dari database menjadi larik
+$nilaiForm = $recordDitemukan
+?array_map('trim', explode(", ", $dataEdit["minat"]))
+: ($oldInput["minat"] ?? []);
 
 // P6: PHP dasar dan Pemrograman sisi peladen
 $nim = "2622500021";
