@@ -52,6 +52,7 @@ if ($idValid === false) {
         $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
     } else {
         // Pengikatan parameter dan eksekusi statement.
+    }
         mysqli_stmt_bind_param($stmtEdit, "i", $idValid);
     
         if (!mysqli_stmt_execute($stmtEdit)) {
@@ -73,7 +74,6 @@ if ($idValid === false) {
             mysqli_stmt_close($stmtEdit);
         }
         }
-    }
 
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
@@ -244,6 +244,13 @@ $oldInput = $_SESSION["old_input"] ?? [];
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+
+// P13: Menentukan mode formulir dan status record
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// Menentukan sumber nilai awal formulir
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
 
 // P6: PHP dasar dan Pemrograman sisi peladen
 $nim = "2622500021";
