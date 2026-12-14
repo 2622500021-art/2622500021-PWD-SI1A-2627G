@@ -84,6 +84,9 @@ $oldInput = [];
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
     // === Semua pemrosesan form ada DI DALAM blok ini ===
 
+    header("Location: index.php#contact");
+    exit;
+    
     // Mengambil data teks dari formulir.
     $nama = is_string($_POST["nama"] ?? null)
         ? trim($_POST["nama"])
@@ -112,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $pesan = is_string($_POST["pesan"] ?? null)
         ? trim($_POST["pesan"])
         : "";
-
+        
     // Mengambil data checkbox.
     $minatInput = $_POST["minat"] ?? [];
     $minatValid = [];
@@ -180,8 +183,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
     // Menyimpan input untuk ditampilkan kembali di formulir jika validasi gagal.
     $oldInput = [
-        "nama" => $nama,
-        "email" => $email,
+       "email" => $email,
         "semester" => $semesterForm,
         "tanggal" => $tanggal,
         "jenis_pesan" => $jenisPesan,
@@ -196,6 +198,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         unset($_SESSION["status_validasi"]);
     } else {
         // Mengabungkan pilihan minat — diperbaiki: $minatValid bukan $minat
+    }
         $minatTeks = implode(", ", $minatValid);
 
         // Menyiapkan kueri INSERT.
@@ -233,9 +236,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         }
     }
 
-    header("Location: index.php#contact");
-    exit;
-}
+    
 
 // P12: Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
@@ -434,25 +435,25 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
             <div class="form-group">
                 <label for="nama">Nama Lengkap</label><br />
                 <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required
-                    value="<?= htmlspecialchars($oldInput["nama"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
+                    value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
             </div>
 
             <div class="form-group">
                 <label for="email">Email</label><br />
                 <input class="input-form" type="email" id="email" name="email" placeholder="nama@email.com" required
-                    value="<?= htmlspecialchars($oldInput["email"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
+                    value="<?= bersihkan($nilaiForm["email"] ?? "") ?>" />
             </div>
 
             <div class="form-group">
                 <label for="semester">Semester</label><br />
                 <input class="input-form" type="number" id="semester" name="semester" min="1" max="14" required
-                    value="<?= htmlspecialchars($oldInput["semester"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
+                    value="<?= bersihkan($nilaiForm["semester"] ?? "") ?>" />
             </div>
 
             <div class="form-group">
                 <label for="tanggal">Tanggal Kunjungan</label><br />
                 <input class="input-form" type="date" id="tanggal" name="tanggal" required
-                    value="<?= htmlspecialchars($oldInput["tanggal"] ?? "", ENT_QUOTES, "UTF-8"); ?>" />
+                    value="<?= bersihkan($nilaiForm["tanggal"] ?? "") ?>" />
             </div>
 
             <div class="form-group">
@@ -487,7 +488,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                 <div class="form-group">
                                     <label for="pesan">Pesan</label><br />
                                     <textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda" required>
-                                    <?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8"); ?></textarea>
+                                    <?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
                                 </div>
 
                                <button type="submit">Kirim</button>

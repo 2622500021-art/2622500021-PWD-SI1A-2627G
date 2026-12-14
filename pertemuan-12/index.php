@@ -121,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
     // Menyimpan input untuk ditampilkan kembali di formulir jika validasi gagal.
     $oldInput = [
-        "nama" => $nama,
+"nama" => $nama,
         "email" => $email,
         "semester" => $semesterForm,
         "tanggal" => $tanggal,
@@ -163,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                 $_SESSION["status_validasi"] = "Data kontak berhasil disimpan.";
                 unset($_SESSION["form_errors"]);
                 unset($_SESSION["old_input"]);
-            } else {
+            } else {        
                 $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
                 $_SESSION["old_input"] = $oldInput;
             }
