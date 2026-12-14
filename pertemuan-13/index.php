@@ -462,17 +462,17 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                     <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> />
                 <label for="pertanyaan">Pertanyaan</label>
                 <input type="radio" id="saran" name="jenis_pesan" value="saran"
-                    <?= ($oldInput["jenis_pesan"] ?? "") === "saran" ? "checked" : ""; ?> />
+                    <?= ($nilaiForm["jenis_pesan"] ?? "") === "perteanyaan" ? "checked" : "" ?>
                 <label for="saran">Saran</label>
             </div>
 
             <div class="form-group">
                 <p>Topik yang Diminati</p>
                 <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
-                    <?= in_array("HTML", $oldInput["minat"] ?? [], true) ? "checked" : ""; ?> />
+                    <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?> 
                 <label for="minat-html">HTML</label>
                 <input type="checkbox" id="minat-css" name="minat[]" value="CSS"
-                    <?= in_array("CSS", $oldInput["minat"] ?? [], true) ? "checked" : ""; ?> />
+                    <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?> 
                 <label for="minat-css">CSS</label>
             </div>
 
@@ -480,8 +480,8 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                 <label for="prodi">Program Studi</label><br />
                 <select class="input-form" id="prodi" name="prodi" required>
                     <option value="">-- Pilih Program Studi --</option>
-                    <option value="SI" <?= ($oldInput["prodi"] ?? "") === "SI" ? "selected" : ""; ?>>Sistem Informasi</option>
-                    <option value="TI" <?= ($oldInput["prodi"] ?? "") === "TI" ? "selected" : ""; ?>>Teknik Informatika</option>
+                    <option value="SI" <?= ($nilaiForm["prodi"] ?? "") === "SI" ? "selected" : "" ?>>Sistem Informasi</option>
+                    <option value="TI" <?= ($nilaiForm["prodi"] ?? "") === "TI" ? "selected" : "" ?>>Teknik Informatika</option>
                 </select>
   </div>
 
