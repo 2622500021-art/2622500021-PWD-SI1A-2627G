@@ -255,7 +255,7 @@ $recordDitemukan = ($dataEdit !== null);
 // Mengubah data minat dari database menjadi larik
 $nilaiForm = $recordDitemukan
 ?array_map('trim', explode(", ", $dataEdit["minat"]))
-: ($oldInput["minat"] ?? []);
+:($oldInput["minat"] ?? []);
 
 // P6: PHP dasar dan Pemrograman sisi peladen
 $nim = "2622500021";
@@ -431,7 +431,9 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
             </p>
         <?php endif; ?>
 
-        <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+        <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'from-edit' : 'from-tambah' ?>"
+
+        <?= !$modeEdit ? 'data-validation="contact"' : '' ?> action="index.php" method="post" novalidate<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
             <div class="form-group">
                 <label for="nama">Nama Lengkap</label><br />
                 <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required
@@ -469,10 +471,10 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
             <div class="form-group">
                 <p>Topik yang Diminati</p>
                 <input type="checkbox" id="minat-html" name="minat[]" value="HTML"
-                    <?= in_array("HTML", $minatForm, true) ? "checked" : "" ?> 
+                    <?= in_array("HTML", $nilaiForm, true) ? "checked" : "" ?> 
                 <label for="minat-html">HTML</label>
                 <input type="checkbox" id="minat-css" name="minat[]" value="CSS"
-                    <?= in_array("CSS", $minatForm, true) ? "checked" : "" ?> 
+                    <?= in_array("CSS", $nilaiForm, true) ? "checked" : "" ?> 
                 <label for="minat-css">CSS</label>
             </div>
 
@@ -491,8 +493,12 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                     <?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
                                 </div>
 
+                               <?php if ($modeEdit): ?>
+                                <p>
+                                    Formulir edit sedang dalam tahap penyajian data. Penyimpanan peubahan akan diterapkan pada P14.
+                                </p> <?php else: ?>
                                <button type="submit">Kirim</button>
-                               <button type="reset">Batal</button>
+                               <button type="reset">Batal</button><?php endif; ?>
                                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
                             </form>
                             <?php if (isset($_GET["id"])): ?>
