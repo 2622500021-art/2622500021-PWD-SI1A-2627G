@@ -199,7 +199,7 @@ $statusAktif = true;
 $catatanTambahan = null;
 
 const NAMA_MATA_KULIAH = "Pemrograman Web Dinamis";
-const PROFIL_GITHUB = "Liristiari";
+const PROFIL_GITHUB = "https://github.com/2622500021-art/2622500021-PWD-SI1A-2627G";
 
 // Bagian 2: Operator
 $batasSemester = 8;
