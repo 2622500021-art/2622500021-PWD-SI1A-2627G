@@ -9,7 +9,7 @@
 ## Ruang Lingkup P14
 
 Pengembangan P14 melanjutkan aplikasi P13 dengan menambahkan proses validasi dan penyimpanan
-perubahan data melalui operasi UPDATE pada tabel `tbl_kontak_nim`.
+perubahan data melalui operasi UPDATE pada tabel `tbl_kontak_2622500021`.
 
 Ruang lingkup pengembangan meliputi:
 
@@ -30,3 +30,17 @@ P14.
 **Tahap A – Pendahuluan**
 
 - Posisi P14: Melanjutkan proses UPDATE dari pemilihan data dan formulir edit pada P13. - Fokus pengembangan: Validasi dan penyimpanan perubahan data. - Status: Ruang lingkup pengembangan telah dipahami. - Perubahan kode: Belum dilakukan pada tahap ini.
+
+## B.1 Pemeriksaan Artefak P13
+
+- Direktori sumber: `pertemuan-13/` - Status aplikasi: Dapat dijalankan - Tampilan profil dan navigasi: Berfungsi - Fitur READ: Data berhasil ditampilkan - Formulir edit: Tidak berhasil ditampilkan - Fitur CREATE:Tidak berhasil
+
+**Catatan hasil pemeriksaan:**
+
+Aplikasi dapat dijalankan dengan baik. Halaman daftar data berhasil menampilkan seluruh record yang tersimpan di dalam database. Ketika tombol edit pada salah satu data diklik, formulir edit sudah terisi secara otomatis dengan data lama yang akan diubah. Formulir tambah data juga dapat digunakan untuk memasukkan data baru, dan data yang ditambahkan berhasil tersimpan ke dalam database.
+
+**Status pemeriksaan:** [Berhasil]
+
+**Catatan kendala:**
+
+["Tidak ada".]
