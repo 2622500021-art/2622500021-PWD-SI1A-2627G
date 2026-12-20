@@ -43,7 +43,7 @@ Aplikasi dapat dijalankan dengan baik. Halaman daftar data berhasil menampilkan 
 
 **Catatan kendala:**
 
-["Tidak ada".]
+"Tidak ada"
 
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
 
@@ -53,11 +53,11 @@ Aplikasi dapat dijalankan dengan baik. Halaman daftar data berhasil menampilkan 
 
 **Hasil pemeriksaan struktur direktori:**
 
-- `index.php`: [Tersedia/Tidak tersedia] - `fungsi.php`: [Tersedia/Tidak tersedia] - `koneksi.php`: [Tersedia/Tidak tersedia] - `script.js`: [Tersedia /Tidak tersedia] - `style.css`: [Tersedia/Tidak tersedia] - `README.md`: [Tersedia/Tidak tersedia] - `database p13.sql`: [Tersedia/Tidak tersedia] - Direktori `img/` dan berkas `foto-profil.jpg`: [Tersedia/Tidak tersedia]
+- `index.php`: Tersedia - `fungsi.php`: Tersedia - `koneksi.php`: Tersedia - `script.js`: Tersedia - `style.css`: Tersedia - `README.md`: Tidak Tersedia - `database p13.sql`: Tersedia - Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
 
 **Hasil pemeriksaan layanan:**
 
-- Apache: [Berjalan/Tidak berjalan] - MySQL: [Berjalan/Tidak berjalan]
+- Apache: Berjalan - MySQL: Berjalan
 
 **Alamat aplikasi P14:**
 
@@ -65,14 +65,113 @@ Aplikasi dapat dijalankan dengan baik. Halaman daftar data berhasil menampilkan 
 
 **Hasil pengujian aplikasi:**
 
-- Halaman utama: [Dapat diakses/Tidak dapat diakses] - Tampilan profil dan navigasi: [Sesuai/Tidak sesuai] - Penyajian data kontak: [Data berhasil ditampilkan/Data tidak berhasil ditampilkan]
+- Halaman utama: Dapat diakses - Tampilan profil dan navigasi: Sesuai - Penyajian data kontak: Data berhasil ditampilkan
 
 **Catatan hasil pemeriksaan:**
+[Basis data `db_pwd_2622500021` tersedia di phpMyAdmin dan dipakai kembali dari praktikum P13; tidak diperlukan penambahan tabel maupun kolom baru untuk operasi UPDATE P14. Tabel `tbl_kontak_2622500021` memiliki atribut `id` bertipe `INT`, sebagai PRIMARY KEY, dan menggunakan `AUTO_INCREMENT`. Atribut `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan` sesuai struktur tabel P13. Tab Browse menampilkan 5 record kontak yang dapat dijadikan data uji: ditampilkan melalui READ, dibuka pada formulir edit, dan digunakan untuk pengujian perubahan data (UPDATE) pada tahap berikutnya.]
 
-[Tuliskan hasil pemeriksaan aktual struktur direktori, layanan, dan akses aplikasi.]
+[- **B.1 direkonsiliasi:** formulir edit terisi otomatis dan CREATE berhasil, jadi checklist saya samakan menjadi _Formulir edit: Data record berhasil ditampilkan_ dan _CREATE: Berhasil_ (draf checklist awal masih tertulis "tidak berhasil", kemungkinan sisa teks template).
 
-**Status pemeriksaan:** [Berhasil/Belum berhasil]
+- **B.3 diisi sebagian:** nama basis data `db_pwd_2622500021`, tabel `tbl_kontak_2622500021`, PK `id INT AUTO_INCREMENT` sudah terisi; **jumlah record dan daftar ID** tetap diberi kurung karena harus diambil aktual dari tab Browse phpMyAdmin.]
+
+**Status pemeriksaan:** Berhasil
 
 **Catatan kendala:**
 
-[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+[Tampilan style.css tidak ada]
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_2622500021` - Nama tabel: `tbl_kontak_2622500021` - Atribut primary key: `id` - Tipe data `id`: `INT` - `AUTO_INCREMENT`: Ya - Jumlah record saat pemeriksaan: [5] - Record yang tersedia untuk pengujian: [5]
+
+**Hasil pemeriksaan:**
+
+- Basis data tersedia: Ya - Tabel kontak tersedia: Ya - Struktur atribut sesuai: Ya - Primary key dan `AUTO_INCREMENT` sesuai: Ya - Record kontak tersedia : Ya
+
+**Catatan hasil pemeriksaan:**
+
+[Basis data `db_pwd_2622500021` tersedia di phpMyAdmin dan dipakai kembali dari praktikum P13; tidak diperlukan penambahan tabel maupun kolom baru untuk operasi UPDATE P14. Tabel `tbl_kontak_2622500021` memiliki atribut `id` bertipe `INT`, sebagai PRIMARY KEY, dan menggunakan `AUTO_INCREMENT`. Atribut `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan` sesuai struktur tabel P13. Tab Browse menampilkan 5 record kontak yang dapat dijadikan data uji: ditampilkan melalui READ, dibuka pada formulir edit, dan digunakan untuk pengujian perubahan data (UPDATE) pada tahap berikutnya.]
+
+**Status pemeriksaan:**
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_nim` - Nama tabel: `tbl_kontak_nim` - Atribut primary key: `id` - Tipe data `id`: `INT` - `AUTO_INCREMENT`: [Ya/Tidak] - Jumlah record saat pemeriksaan: [Isi jumlah aktual] - Record yang tersedia untuk pengujian: [Isi ID aktual]
+
+**Hasil pemeriksaan:**
+
+- Basis data tersedia: [Ya] - Tabel kontak tersedia: [Ya] - Struktur atribut sesuai: [Ya] - Primary key dan `AUTO_INCREMENT` sesuai: [Ya] - Record kontak tersedia : [Ya]
+
+**Catatan hasil pemeriksaan:**
+
+[Basis data `db_pwd_2622500021` tersedia di phpMyAdmin dan dipakai kembali dari praktikum P13, sehingga tidak diperlukan penambahan tabel maupun kolom baru untuk operasi UPDATE P14. Tabel `tbl_kontak_2622500021` memiliki atribut `id` bertipe `INT` yang ditetapkan sebagai PRIMARY KEY dan menggunakan `AUTO_INCREMENT`. Atribut `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan` sesuai dengan struktur tabel P13. Pada tab Browse terdapat 5 record kontak yang dapat digunakan sebagai data uji: ditampilkan melalui operasi READ, dibuka pada formulir edit, dan dijadikan dasar pengujian perubahan data (UPDATE) pada tahap berikutnya.]
+
+**Status pemeriksaan:** [Berhasil]
+
+**Catatan kendala:**
+
+1. Tampilan style.css pada P14 tidak ada padahal saya menyalin dari artefak P13. Solusi: Struktur file `style.css` harus **sejajar dengan `index.php`** di dalam `pertemuan-14`
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+
+Materi yang telah dipelajari:
+
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post-Redirect-Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+
+**Hasil pemahaman:**
+
+[# Pemahaman Bagian C — UPDATE II: Validasi dan Penyimpanan Perubahan Data
+
+**Ringkasan umum:** Pada P13 aplikasi hanya sampai memilih record lewat GET dan menampilkan data lama di formulir edit (prefill). P14 melanjutkan alur hingga perubahan benar-benar divalidasi dan tersimpan: formulir dikirim POST, `id` dan data diperiksa, disimpan dengan prepared statement, lalu di-redirect (PRG) dengan pesan sekali tampil (flash message); saat gagal, isi formulir lama dipertahankan, dan saat berhasil diverifikasi lewat READ.
+
+**C.1 Alur UPDATE tahap kedua**
+UPDATE mengubah data yang sudah ada. Tahapannya: kirim POST → cek metode & aksi → validasi primary key → normalisasi dan validasi masukan → pastikan record ada → jalankan `UPDATE` → PRG + flash message → pertahankan isi lama saat gagal → verifikasi READ. Alur gagal tidak melanjutkan ke UPDATE, melainkan kembali ke formulir.
+
+**C.2 Formulir edit melalui POST**
+Berbeda dari P13 yang hanya menampilkan, formulir edit P14 mengirim perubahan ke server lewat `$_POST` (isi body permintaan, bukan URL). Data yang dikirim: aksi `update` (pembanding proses tambah) dan primary key `id`. `id` tetap dicek di server karena data formulir bisa dimanipulasi.
+
+**C.3 Pemeriksaan metode permintaan dan aksi**
+`$_SERVER["REQUEST_METHOD"]` memastikan proses hanya berjalan saat POST. `$_POST["aksi"]` hanya menerima `tambah` (CREATE) dan `update` (UPDATE); selain itu ditolak sebagai aksi tidak valid. Inilah pemisah dua proses dalam satu halaman.
+
+**C.4 Validasi primary key**
+`id` dicek dengan `FILTER_VALIDATE_INT` (minimal 1, bilangan bulat positif); tidak valid → UPDATE dibatalkan. Tapi format valid belum tentu record-nya ada, jadi dilakukan cek keberadaan record lewat SELECT sebelum UPDATE.
+
+**C.5 Validasi dan normalisasi data masukan**
+Data tidak langsung disimpan. Normalisasi `trim()` membersihkan spasi berlebih; validasi di server meliputi: nama 3–50 karakter, email valid, semester 1–14, tanggal `YYYY-MM-DD` yang valid, jenis pesan `pertanyaan`/`saran`, minat minimal HTML/CSS, prodi SI/TI, pesan wajib maksimal 300 karakter; checkbox hanya nilai sah yang diteruskan. Jika gagal, daftar error dan isi lama disimpan ke session dan UPDATE tidak dijalankan.
+
+**C.6 Prepared Statement**
+Setelah record dipastikan ada, dijalankan:
+
+```sql
+UPDATE tbl_kontak_nim
+SET nama = ?, email = ?, semester = ?, tanggal = ?,
+    jenis_pesan = ?, minat = ?, prodi = ?, pesan = ?
+WHERE id = ?
+```
+
+`?` adalah placeholder yang diikat nilai via MySQLi. Struktur SQL terpisah dari nilai masukan (aman dari SQL injection), dan `WHERE id = ?` memastikan hanya record itu yang berubah.
+
+**C.7 PRG dan flash message**
+Alur POST → redirect → GET mencegah refresh mengirim ulang data (tidak ada data ganda). Tujuan redirect: UPDATE berhasil ke `index.php#contact`; UPDATE gagal pasca-`id` valid ke `index.php?id=[id]#contact` (konteks edit tetap); CREATE selesai ke `index.php#contact`. Pesan sukses disimpan di `$_SESSION["status_validasi"]`, pesan gagal di `$_SESSION["form_errors"]`; tampil sekali lalu dihapus (`unset`) — itulah flash message.
+
+**C.8 Pemertahanan masukan (`old_input`)**
+Saat validasi/penyimpanan gagal, seluruh isi dikumpulkan ke `$oldInput` lalu disimpan di `$_SESSION["old_input"]`; setelah redirect formulir diisi ulang dari session, jadi pengguna hanya memperbaiki kolom yang salah. Sumber nilai: data database saat form edit dibuka biasa; data session saat ditampilkan ulang pasca-kegagalan; form tambah tetap mekanisme P13. Data session dihapus setelah dipakai.
+
+**C.9 Verifikasi melalui READ**
+Setelah berhasil, READ mengambil ulang tabel untuk memastikan: record yang berubah benar sesuai `id`, atribut terbaru tampil, record lain tidak berubah, dan data tetap ada setelah reload. READ membuktikan perubahan tersimpan di basis data, bukan hanya di tampilan.
+
+**Catatan tahap C:** bagian ini murni pemahaman konsep dan alur; belum ada kode yang ditambahkan, sehingga dokumentasi tidak mengklaim fitur UPDATE sudah diuji.]
+
+**Status pembelajaran:** Belum selesai
+
+**Perubahan kode:** Belum ada. Pembahasan bagian C berfokus pada pemahaman konsep dan alur
+pengembangan P14.
+Berikut pemahaman saya atas Bagian C modul Pertemuan 14 (versi lengkapnya tersedia di berkas yang dikirim):
