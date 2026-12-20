@@ -430,14 +430,9 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
             </p>
         <?php endif; ?>
 
-        <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'from-edit' : 'from-tambah' ?>"
-
-        <?= !$modeEdit ? 'data-validation="contact"' : '' ?> action="index.php" method="post" novalidate<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
-            <div class="form-group">
-                <label for="nama">Nama Lengkap</label><br />
+                <label for="nama">Nama Lengkap</label><br <form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate> />
                 <input class="input-form" type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" minlength="3" maxlength="50" required
                     value="<?= bersihkan($nilaiForm["nama"] ?? "") ?>" />
-            </div>
 
             <div class="form-group">
                 <label for="email">Email</label><br />

@@ -185,3 +185,21 @@ Berikut pemahaman saya atas Bagian C modul Pertemuan 14 (versi lengkapnya tersed
 [Struktur formulir sesuai untuk pengembangan lanjutan: tujuan `index.php`, metode POST, validasi browser nonaktif, pembeda mode dan sumber nilai sudah ada. Status D.1: **pemeriksaan struktur selesai**; berkas siap dilanjutkan ke pengujian alur POST, validasi, dan penyimpanan UPDATE. Dokumen lengkap dengan nomor baris dan kode tersedia pada berkas yang dikirim.]
 
 **Status pemeriksaan:** [Selesai]
+
+## D.3 Menambahkan Aksi Formulir dan Primary Key
+
+- Berkas: `index.php` - Lokasi penambahan: Setelah elemen pembuka `<form>` dan sebelum `form-feedback`. - Input tersembunyi `aksi`: [Sudah ditambahkan/Belum ditambahkan] - Input tersembunyi `id` pada mode edit: [Sudah ditambahkan/Belum ditambahkan]
+
+**Hasil pemeriksaan formulir edit:**
+
+- Nilai `aksi`: [update] - Nilai `id`: [Isi ID record yang diperiksa]
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Nilai `aksi`: [tambah]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+[ <?= !$modeEdit ? 'data-validation="contact"' : '' ?> action="index.php" method="post" novalidate<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>> Pada bagian tersebut muncul sebagai teks biasa.**Perbaikan:** letakkan kode di dalam `<form> ... </form>`, simpan sebagai `.php`, buka lewat `http://localhost/...` (bukan `file://`), definisikan `$modeEdit` sebelum dipakai, dan beri spasi sebelum `onsubmit` agar tidak menempel dengan `novalidate`.]
