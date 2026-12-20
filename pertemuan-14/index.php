@@ -503,12 +503,14 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                     <?= bersihkan($nilaiForm["pesan"] ?? ""); ?></textarea>
                                 </div>
 
-                               <?php if ($modeEdit): ?>
-                                <p>
-                                    Formulir edit sedang dalam tahap penyajian data. Penyimpanan peubahan akan diterapkan pada P14.
-                                </p> <?php else: ?>
-                               <button type="submit">Kirim</button>
-                               <button type="reset">Batal</button><?php endif; ?>
+                               <?php if ($modeEdit && $recordDitemukan): ?> 
+                           
+                                <button type="submit">Simpan Perubahan</button> 
+                                <a href="index.php#contact">Batal</a> 
+                                <?php elseif (!$modeEdit): ?> 
+                                <button type="submit">Kirim</button> 
+                                <button type="reset">Batal</button> 
+                                <?php endif; ?>
                                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
                             </form>
                             <?php if (isset($_GET["id"])): ?>

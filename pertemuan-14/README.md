@@ -203,3 +203,27 @@ Berikut pemahaman saya atas Bagian C modul Pertemuan 14 (versi lengkapnya tersed
 **Catatan kendala:**
 
 [ <?= !$modeEdit ? 'data-validation="contact"' : '' ?> action="index.php" method="post" novalidate<?= $modeEdit ? 'onsubmit="return false;"' : '' ?>> Pada bagian tersebut muncul sebagai teks biasa.**Perbaikan:** letakkan kode di dalam `<form> ... </form>`, simpan sebagai `.php`, buka lewat `http://localhost/...` (bukan `file://`), definisikan `$modeEdit` sebelum dipakai, dan beri spasi sebelum `onsubmit` agar tidak menempel dengan `novalidate`.]
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Tombol Kirim: [Ditampilkan] - Tombol Batal: [Ditampil]
+
+**Hasil pemeriksaan formulir edit:**
+
+- Tombol Simpan Perubahan: [Ditampilkan] - Tautan Batal: [Ditampilkan] - Tujuan tautan Batal: [Sesuai]
+
+**Hasil pemeriksaan record tidak ditemukan:**
+
+- Tombol pengiriman formulir: [Masih ditampilkan]
+
+**Catatan hasil pengujian:**
+
+[Tuliskan hasil aktual pemeriksaan mode tambah dan edit.]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+["Tidak ada".]
