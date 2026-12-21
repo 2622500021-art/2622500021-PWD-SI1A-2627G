@@ -109,8 +109,9 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
              exit;
          }
  }
-    
-    // Mengambil data teks dari formulir.
+    // Kode pengambilan dan pemprosesan data formulir dilanjutkan pada bagian F.
+}
+
     $nama = is_string($_POST["nama"] ?? null)
         ? trim($_POST["nama"])
         : "";
@@ -257,7 +258,7 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
             $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
             $_SESSION["old_input"] = $oldInput;
         }
-    }
+    
 
     
 

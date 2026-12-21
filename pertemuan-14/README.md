@@ -257,3 +257,55 @@ Dokumentasi pada pertemuan-14\README.md:
 **Catatan kendala:**
 
 ["Tidak ada".]
+
+## E.3 Validasi Primary Key
+
+- Berkas: `index.php` - Variabel masukan: `$idInput` - Variabel hasil validasi: `$idUpdate` - Sumber nilai: `$_POST["id"]` - Fungsi validasi: `FILTER_VALIDATE_INT` - Batas minimum: `1` - Penanganan primary key tidak valid: Session, redirect, dan `exit`.
+
+**Hasil pemeriksaan aktual:**
+
+[Validasi primary key pada `index.php` berada di dalam blok POST pada baris 23–34, tepat setelah blok pemeriksaan aksi formulir (baris 15–20) dan sebelum pengambilan data formulir (baris 37–43), sehingga urutannya sudah sesuai modul. Pemeriksaan hanya berjalan saat `$aksiForm` bernilai `"update"` (baris 23), sedangkan aksi `tambah` tidak diperiksa primary key.
+
+Nilai primary key diambil dari `$_POST["id"]` pada baris 24 melalui `$idInput` dengan pola `is_string(...) ? trim(...) : ""`, sehingga nilai non-teks/yang tidak ada menjadi string kosong dan `trim()` membersihkan spasi berlebih. Pada baris 25, `$idUpdate` diisi `filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]])`; artinya nilai harus bilangan bulat positif minimal 1, dan nilai seperti `""`, `"0"`, `"-5"`, atau `"abc"` ditolak menjadi `false`.
+
+Jika ditolak (baris 27–33), pesan kesalahan disimpan ke `$_SESSION["form_errors"]`, `$_SESSION["old_input"]` dikosongkan, dan `$_SESSION["blokir_form"] = true`; browser dialihkan dengan `header("Location: index.php#contact")` lalu proses dihentikan `exit;`, sehingga tidak lanjut ke validasi field maupun kueri database. Jika valid, `$idUpdate` dipakai pada cek keberadaan record (baris 113), kueri UPDATE (baris 146), dan tujuan redirect `index.php?id=...` (baris 201).
+
+**Status: Selesai** — file versi paragraf sudah diperbarui dan dikirim.]
+
+**Status:** [Selesai]
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+
+**Hasil pemeriksaan kode:**
+
+- Aksi formulir tidak valid: [Ditangani] - Primary key tidak valid: [Ditangani] - Pesan kesalahan disimpan melalui session: [Ya] - Redirect dilakukan: [Ya] - Pemrosesan dihentikan menggunakan `exit`: [Ya] - Urutan pemeriksaan: [Sesuai]
+
+**Catatan hasil pemeriksaan:**
+
+[**Hasil pemeriksaan kode:**
+
+- Aksi formulir tidak valid: **Ditangani** — baris 15–20 (`in_array($aksiForm, ["tambah","update"], true)` lalu session + redirect + `exit`)
+- Primary key tidak valid: **Ditangani** — baris 23–34 (`FILTER_VALIDATE_INT` dengan `min_range => 1`); keberadaan record dicek ulang baris 108–126 sebelum UPDATE
+- Pesan kesalahan disimpan melalui session: **Ya** — `$_SESSION["form_errors"]` baris 16 dan 28 (cabang gagal lain: 103, 125, 153, 158, 188, 193)
+- Redirect dilakukan: **Ya** — `header("Location: ...")` baris 18, 31, dan 203
+- Pemrosesan dihentikan menggunakan `exit`: **Ya** — baris 19, 32, dan 204
+- Urutan pemeriksaan: **Sesuai** — gerbang POST (10) → cek aksi (15) → cek primary key (23) → ambil & validasi field (37–87) → cek record (108) → simpan (129–196) → PRG redirect (199–204)]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+[Terdapat snytax error pada nommor 87. Perbaikan:
+1️⃣ Variabel  $aksiForm  belum didefinisikan sebelum dipakai
+
+Kamu langsung pakai  $aksiForm  di  in_array() , tapi belum membuat variabelnya duluan.
+
+2️⃣ Tanda kurung kurawal  { }  tidak lengkap / salah urutan
+
+- Kondisi  if (!in_array(...))  buka kurwal tapi kurung tutupnya hilang/salah posisi
+
+- Tanda  ...  di kode kamu itu cuma penanda — harus diganti dengan kode aslinya!
+
+3️⃣ Operator penggabungan  ??  mungkin tertulis salah
+
+Pastikan tanda tanya dua kali  ??  bukan  ?  saja.]
