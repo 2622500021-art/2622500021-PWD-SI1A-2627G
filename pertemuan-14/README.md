@@ -220,7 +220,10 @@ Berikut pemahaman saya atas Bagian C modul Pertemuan 14 (versi lengkapnya tersed
 
 **Catatan hasil pengujian:**
 
-[Tuliskan hasil aktual pemeriksaan mode tambah dan edit.]
+[- Tombol **Kirim** ditampilkan pada form tambah, sehingga pengguna dapat mengirim data baru.
+
+- Tombol **Batal** ditampilkan pada form tambah, sehingga pengguna dapat membatalkan pengisian dan kembali ke daftar data.
+- Hasil aktual: seluruh kontrol aksi pada form tambah tampil sesuai harapan; tidak ada tombol yang hilang atau tidak berfungsi tampil.]
 
 **Status:** [Selesai]
 
