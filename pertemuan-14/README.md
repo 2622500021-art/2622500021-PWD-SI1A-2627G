@@ -230,3 +230,16 @@ Berikut pemahaman saya atas Bagian C modul Pertemuan 14 (versi lengkapnya tersed
 **Catatan kendala:**
 
 ["Tidak ada".]
+
+Dokumentasi pada pertemuan-14\README.md:
+
+## E.1 Pemeriksaan Metode Permintaan
+
+- Berkas: `index.php` - Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"` - Kondisi pemeriksaan: [Tetap tersedia]
+- Posisi pemeriksaan: Sebelum pemrosesan data formulir.
+
+**Hasil pemeriksaan aktual:**
+
+[**:** Pada berkas `index.php` baris 10 ditemukan pemeriksaan persis `if ($_SERVER["REQUEST_METHOD"] === "POST") {`. Pemeriksaan **masih tersedia dan tidak dihapus** pada versi P14, serta berada **di posisi tepat sebelum pemrosesan data formulir**: seluruh pembacaan `$_POST`, validasi, dan kueri INSERT/UPDATE berada di dalam blok `if` yang dibuka pada baris 10 ini (ditutup baris 205). Saat request bukan POST (GET), blok dilewati dan halaman langsung menampilkan formulir serta data READ. **Status: Selesai / kriteria tercapai**]
+
+**Status:** [Selesai]

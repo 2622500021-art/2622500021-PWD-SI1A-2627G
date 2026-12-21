@@ -511,6 +511,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                                 <button type="submit">Kirim</button> 
                                 <button type="reset">Batal</button> 
                                 <?php endif; ?>
+                                
                                 <p class="form-feedback" data-form-feedback aria-live="polite"></p>
                             </form>
                             <?php if (isset($_GET["id"])): ?>
