@@ -243,3 +243,17 @@ Dokumentasi pada pertemuan-14\README.md:
 [**:** Pada berkas `index.php` baris 10 ditemukan pemeriksaan persis `if ($_SERVER["REQUEST_METHOD"] === "POST") {`. Pemeriksaan **masih tersedia dan tidak dihapus** pada versi P14, serta berada **di posisi tepat sebelum pemrosesan data formulir**: seluruh pembacaan `$_POST`, validasi, dan kueri INSERT/UPDATE berada di dalam blok `if` yang dibuka pada baris 10 ini (ditutup baris 205). Saat request bukan POST (GET), blok dilewati dan halaman langsung menampilkan formulir serta data READ. **Status: Selesai / kriteria tercapai**]
 
 **Status:** [Selesai]
+
+# E.2 Pemeriksaan Aksi Formulir
+
+- Berkas: `index.php` - Variabel aksi: `$aksiForm` - Nilai yang diizinkan: `tambah` dan `update` - Pemeriksaan menggunakan: `in_array()` - Penanganan aksi tidak valid: Session, redirect, dan `exit`.
+
+**Hasil pemeriksaan aktual:**
+
+[Variabel `$aksiForm` pada `index.php` baris 12 berada di dalam blok POST (`$_SERVER["REQUEST_METHOD"] === "POST"`, baris 10), tepat sebelum validasi ID (baris 23) dan pengambilan field formulir (baris 37–43) — penempatan kode sudah benar sebagai pemeriksaan pertama setelah gerbang POST. Pemeriksaan memakai `in_array($aksiForm, ["tambah", "update"], true)` pada baris 15 (mode ketat). Nilai yang diizinkan persis sesuai hidden input formulir: `value="tambah"` pada form tambah (baris 331) dan `value="update"` pada form edit (baris 328); tidak ada nilai lain yang dikirim formulir. Aksi tidak valid ditangani lengkap: Session (`$_SESSION["form_errors"]` dan `$_SESSION["blokir_form"] = true`, baris 16–17), redirect `header("Location: index.php#contact")` (baris 18), dan `exit;` (baris 19). Kesesuaian nilai aksi dengan hidden input: cocok 100%; penempatan: tepat di awal pemrosesan POST sebelum data formulir diolah.]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+["Tidak ada".]
