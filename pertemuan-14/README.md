@@ -329,3 +329,20 @@ Kedelapan elemen formulir terbaca di sisi server (nama, email, semester, tanggal
 
 **Catatan kendala:**
 ["Tidak Ada"]
+
+## F.2 Normalisasi Data Masukan
+
+- Normalisasi teks: `trim()` - Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS` - Penghapusan duplikasi: `array_unique()` - Penyusunan ulang indeks: `array_values()`
+
+**Hasil pemeriksaan aktual:**
+
+[Seluruh kode normalisasi ada di dalam blok POST (baris 46–55 untuk checkbox; baris 37–43 untuk teks), tepat setelah F.1 dan sebelum validasi (58–87); tidak ada blok normalisasi tambahan.
+
+Normalisasi teks memakai `trim()` pada ketujuh field teks (baris 37–43), sehingga spasi awal/akhir terhapus sebelum validasi. Checkbox `minat` dibatasi lewat `in_array($pilihan, ["HTML", "CSS"], true)` pada baris 50 (nilai non-HTML/CSS dibuang); duplikasi dihapus `array_unique()` dan indeks larik dirapikan `array_values()` pada baris 55, yang berada tepat setelah `foreach` pengisi `$minatValid` (baris 49–53) dan tetap di dalam blok POST.
+
+Hasilnya dipakai validasi `count($minatValid) === 0` (baris 79) dan penyimpanan `implode(", ", $minatValid)` (baris 128 UPDATE, 164 INSERT).]
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+["Tidak ada".]
