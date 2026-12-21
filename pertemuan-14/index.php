@@ -80,7 +80,9 @@ if ($idValid === false) {
 $errors = [];
 $oldInput = [];
 
-if ($_SERVER['REQUEST_METHOD'] === "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") { 
+  // Pemrosesan formulir 
+}
 
 // P14 
 $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : ""; 
@@ -110,47 +112,26 @@ if (!in_array($aksiForm, ["tambah", "update"], true)) {
          }
  }
     // Kode pengambilan dan pemprosesan data formulir dilanjutkan pada bagian F.
-}
 
-    $nama = is_string($_POST["nama"] ?? null)
-        ? trim($_POST["nama"])
-        : "";
-
-    $email = is_string($_POST["email"] ?? null)
-        ? trim($_POST["email"])
-        : "";
-
-    $semesterForm = is_string($_POST["semester"] ?? null)
-        ? trim($_POST["semester"])
-        : "";
-
-    $tanggal = is_string($_POST["tanggal"] ?? null)
-        ? trim($_POST["tanggal"])
-        : "";
-
-    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-        ? trim($_POST["jenis_pesan"])
-        : "";
-
-    $prodi = is_string($_POST["prodi"] ?? null)
-        ? trim($_POST["prodi"])
-        : "";
-
-    $pesan = is_string($_POST["pesan"] ?? null)
-        ? trim($_POST["pesan"])
-        : "";
+$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : ""; 
+$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : ""; 
+$semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : ""; 
+$tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : ""; 
+$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : ""; 
+$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : ""; 
+$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
         
     // Mengambil data checkbox.
-    $minatInput = $_POST["minat"] ?? [];
-    $minatValid = [];
-
-    if (is_array($minatInput)) {
-        foreach ($minatInput as $pilihan) {
-            if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
-                $minatValid[] = $pilihan;
-            }
-        }
-    }
+   $minatInput = $_POST["minat"] ?? []; 
+$minatValid = []; 
+if (is_array($minatInput)) { 
+  foreach ($minatInput as $pilihan) { 
+    if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) { 
+      $minatValid[] = $pilihan; 
+    } 
+  } 
+} 
+$minatValid = array_values(array_unique($minatValid)); 
 
     // Validasi nama.
     if (strlen($nama) < 3 || strlen($nama) > 50) {

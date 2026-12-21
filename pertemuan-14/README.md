@@ -309,3 +309,23 @@ Kamu langsung pakai  $aksiForm  di  in_array() , tapi belum membuat variabel
 3️⃣ Operator penggabungan  ??  mungkin tertulis salah
 
 Pastikan tanda tanya dua kali  ??  bukan  ?  saja.]
+
+## F.1 Pengambilan Data Masukan Formulir
+
+- Berkas: `index.php` - Sumber data: `$_POST` - Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan. - Data checkbox: `minat` - Pemeriksaan tipe data: `is_string()` dan `is_array()` - Pembatasan pilihan checkbox: `HTML` dan `CSS` - Penghapusan pilihan ganda: `array_unique()`
+
+**Hasil pemeriksaan aktual:**
+
+[[Pengambilan data formulir ada di blok POST baris 37–55, setelah cek aksi (15–20) dan validasi primary key (23–34), sebelum validasi data (58–87); seluruh sumbernya dari `$_POST`.
+
+Data teks berupa tujuh variabel dengan pola `is_string($_POST[... ] ?? null) ? trim($_POST[... ]) : ""` di baris 37–43: `$nama`, `$email`, `$semesterForm`, `$tanggal`, `$jenisPesan`, `$prodi`, dan `$pesan`; field kosong/non-teks menjadi string kosong, dan `trim()` membersihkan spasi. Nama variabel baseline dipertahankan.
+
+Checkbox `minat` ditangani baris 46–55: `$minatInput = $_POST["minat"] ?? []`, diperiksa `is_array()` (baris 48), setiap pilihan disaring `is_string()` + `in_array(..., ["HTML","CSS"], true)` (baris 50), lalu `array_unique()` dan `array_values()` di baris 55 membuang duplikat dan merapikan indeks.
+
+Kedelapan elemen formulir terbaca di sisi server (nama, email, semester, tanggal, jenis pesan, minat, prodi, pesan), tipe data sesuai (`is_string()` untuk teks, `is_array()` untuk checkbox), dan pilihan checkbox dibatasi pada HTML dan CSS.]
+]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+["Tidak Ada"]
