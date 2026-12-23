@@ -459,7 +459,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
                     <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> />
                 <label for="pertanyaan">Pertanyaan</label>
                 <input type="radio" id="saran" name="jenis_pesan" value="saran"
-                    <?= ($nilaiForm["jenis_pesan"] ?? "") === "perteanyaan" ? "checked" : "" ?>
+                    <?= ($nilaiForm["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : "" ?>
                 <label for="saran">Saran</label>
             </div>
 

@@ -80,37 +80,33 @@ if ($idValid === false) {
 $errors = [];
 $oldInput = [];
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") { 
-  // Pemrosesan formulir 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+    $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+
+    if (!in_array($aksiForm, ["tambah", "update"], true)) {
+        $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+        header("Location: index.php#contact");
+        exit;
+    }
+
+    if ($aksiForm === "update") {
+        $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+        $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
+        if ($idUpdate === false) {
+            $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+            header("Location: index.php#contact");
+            exit;
+        }
+    }
+
+    // ... pengambilan data $_POST, validasi $errors, lalu INSERT atau UPDATE ...
+
+    // Setelah selesai memproses POST, redirect kembali ke GET (mencegah resubmit)
+    header("Location: index.php#contact");
+    exit;
 }
 
-// P14 
-$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : ""; 
-$idUpdate = null; 
-
-// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan. 
-if (!in_array($aksiForm, ["tambah", "update"], true)) { 
-
-  $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."]; 
-  $_SESSION["blokir_form"] = true; 
-  header("Location: index.php#contact"); 
-  exit; 
- }
-
- //P14: Memvalidasi primary key sebelum proses UPDATE.
- if ($aksiForm === "update") {
-         $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
-         $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
-         if ($idUpdate === false) {
-             $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
-             $_SESSION["blokir_form"] = true;
-             
-                 // Mengambil data teks dari formulir.
-    
-             header("Location: index.php#contact");
-             exit;
-         }
- }
     // Kode pengambilan dan pemprosesan data formulir dilanjutkan pada bagian F.
 
 $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : ""; 
@@ -133,58 +129,22 @@ if (is_array($minatInput)) {
 } 
 $minatValid = array_values(array_unique($minatValid)); 
 
-    // Validasi nama.
-    if (strlen($nama) < 3 || strlen($nama) > 50) {
-        $errors[] = "Nama harus memiliki panjang antara 3 hingga 50 karakter.";
-    }
-
-
-    // Validasi email.
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Format email tidak valid.";
-    }
-
-    // Validasi semester.
-    $semesterForm = filter_var($semesterForm, FILTER_VALIDATE_INT);
-    if ($semesterForm === false || $semesterForm < 1 || $semesterForm > 14) {
-        $errors[] = "Semester harus berupa angka antara 1 hingga 14.";
-    }
-
-    // Validasi tanggal — posisi diperbaiki
-    $tanggalValid = false;
-    if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
-        $bagianTanggal = explode("-", $tanggal);
-        if (count($bagianTanggal) === 3) {
-            $tanggalValid = checkdate(
-                (int)$bagianTanggal[1],
-                (int)$bagianTanggal[2],
-                (int)$bagianTanggal[0]
-            );
-        }
-    }
-    if (!$tanggalValid) {
-        $errors[] = "Tanggal kunjungan tidak valid.";
-    }
-
-    // Validasi jenis pesan.
-    if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
-        $errors[] = "Jenis pesan tidak valid.";
-    }
-
-    // Validasi topik yang diminati.
-    if (count($minatValid) === 0) {
-        $errors[] = "Pilih setidaknya satu topik yang diminati.";
-    }
-
-    // Validasi program studi.
-    if (!in_array($prodi, ["SI", "TI"], true)) {
-        $errors[] = "Program studi tidak valid.";
-    }
-
-    // Validasi pesan.
-    if (strlen($pesan) === 0 || strlen($pesan) > 300) {
-        $errors[] = "Pesan harus memiliki panjang antara 1 hingga 300 karakter.";
-    }
+    // Validasi sisi peladen (diperbarui di P14). 
+if (strlen($nama) < 3 || strlen($nama) > 50) $errors[] = "Nama harus diisi 3 sampai 50 karakter."; 
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Alamat email tidak valid."; 
+$semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT); 
+if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) $errors[] = "Semester harus 
+berupa angka 1 sampai 14."; 
+$tanggalValid = false; 
+if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) { 
+  $bagianTanggal = explode("-", $tanggal); 
+  $tanggalValid = checkdate((int) $bagianTanggal[1], (int) $bagianTanggal[2], (int) $bagianTanggal[0]); 
+} 
+if (!$tanggalValid) $errors[] = "Tanggal kunjungan tidak valid."; 
+if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) $errors[] = "Jenis pesan tidak valid."; 
+if (count($minatValid) === 0) $errors[] = "Pilih minimal satu topik yang diminati."; 
+if (!in_array($prodi, ["SI", "TI"], true)) $errors[] = "Program studi tidak valid."; 
+if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 
     // Menyimpan input untuk ditampilkan kembali di formulir jika validasi gagal.
     $oldInput = [
@@ -475,7 +435,7 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
 
             <div class="form-group">
                 <p>Jenis Pesan</p>
-                <input type="radio" id="pertanyaan" name="jentring
+                <input type="radio" id="pertanyaan" name="jenis_pesan"
                 pesan" value="pertanyaan" required
                     <?= ($oldInput["jenis_pesan"] ?? "") === "pertanyaan" ? "checked" : ""; ?> />
                 <label for="pertanyaan">Pertanyaan</label>

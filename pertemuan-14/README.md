@@ -346,3 +346,21 @@ Hasilnya dipakai validasi `count($minatValid) === 0` (baris 79) dan penyimpanan 
 **Catatan kendala:**
 
 ["Tidak ada".]
+
+## F.3 Validasi Data Masukan
+
+Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, tanggal, jenis
+pesan, minat, program studi, dan pesan.
+
+**Hasil pemeriksaan aktual:**
+
+- Nama: [Sesuai] - Email: [Sesuai] - Semester: [Sesuai]
+- Tanggal: [Sesuai] - Jenis pesan: [Sesuai] - Minat: [Sesuai] - Program studi: [Sesuai] - Pesan: [Sesuai]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+[ Halaman web tidak tampil. Perbaikan: - **Seluruh logika POST dibungkus `if ($_SERVER["REQUEST_METHOD"] === "POST")`** — validasi `aksi`, validasi field, INSERT/UPDATE, dan redirect tidak lagi berjalan saat halaman dibuka lewat GET.
+
+- **Pola PRG (Post/Redirect/Get)**: setelah proses POST selalu `header("Location: ...")` + `exit`, sehingga browser tidak menampilkan dialog resubmit dan tidak ada lagi redirect berulang.]
