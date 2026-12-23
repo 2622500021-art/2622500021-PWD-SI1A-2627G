@@ -147,15 +147,16 @@ if (!in_array($prodi, ["SI", "TI"], true)) $errors[] = "Program studi tidak vali
 if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 
     // Menyimpan input untuk ditampilkan kembali di formulir jika validasi gagal.
-    $oldInput = [
-       "email" => $email,
-        "semester" => $semesterForm,
-        "tanggal" => $tanggal,
-        "jenis_pesan" => $jenisPesan,
-        "minat" => $minatValid,
-        "prodi" => $prodi,
-        "pesan" => $pesan
-    ];
+   $oldInput = [ 
+  "nama" => $nama, 
+  "email" => $email, 
+  "semester" => $semesterForm, 
+  "tanggal" => $tanggal, 
+  "jenis_pesan" => $jenisPesan, 
+  "minat" => $minatValid, 
+  "prodi" => $prodi, 
+  "pesan" => $pesan 
+]; 
 
     if (count($errors) > 0) {
         $_SESSION["form_errors"] = $errors;

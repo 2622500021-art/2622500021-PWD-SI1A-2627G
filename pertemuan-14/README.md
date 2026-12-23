@@ -364,3 +364,17 @@ pesan, minat, program studi, dan pesan.
 [ Halaman web tidak tampil. Perbaikan: - **Seluruh logika POST dibungkus `if ($_SERVER["REQUEST_METHOD"] === "POST")`** — validasi `aksi`, validasi field, INSERT/UPDATE, dan redirect tidak lagi berjalan saat halaman dibuka lewat GET.
 
 - **Pola PRG (Post/Redirect/Get)**: setelah proses POST selalu `header("Location: ...")` + `exit`, sehingga browser tidak menampilkan dialog resubmit dan tidak ada lagi redirect berulang.]
+
+## F.4 Penyusunan Nilai Masukan
+
+- Nama larik: `$oldInput` - Jumlah elemen: 8 - Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan kelengkapan elemen larik `$oldInput`.]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+[Tidak ada]
