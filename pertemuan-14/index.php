@@ -10,6 +10,7 @@ require_once("koneksi.php"); #P11
 $sql = "SELECT * FROM tbl_kontak_2622500021";
 $hasil = mysqli_query($koneksi, $sql);
 
+
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
     die("Kueri gagal dijalankan: " . mysqli_error($koneksi));
@@ -80,6 +81,9 @@ if ($idValid === false) {
 $errors = [];
 $oldInput = [];
 
+//Berikan nilai paling awal
+$aksiForm = "";
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
@@ -89,8 +93,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         header("Location: index.php#contact");
         exit;
     }
+}
 
-    if ($aksiForm === "update") {
+if ($aksiForm === "update") {
         $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
         $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
         if ($idUpdate === false) {
@@ -99,14 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             exit;
         }
     }
-
-    // ... pengambilan data $_POST, validasi $errors, lalu INSERT atau UPDATE ...
-
-    // Setelah selesai memproses POST, redirect kembali ke GET (mencegah resubmit)
-    header("Location: index.php#contact");
-    exit;
-}
-
+    
     // Kode pengambilan dan pemprosesan data formulir dilanjutkan pada bagian F.
 
 $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : ""; 
@@ -158,13 +156,15 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
   "pesan" => $pesan 
 ]; 
 
-    if (count($errors) > 0) {
-        $_SESSION["form_errors"] = $errors;
-        $_SESSION["old_input"] = $oldInput;
-        unset($_SESSION["status_validasi"]);
-    } else {
-        // Mengabungkan pilihan minat — diperbaiki: $minatValid bukan $minat
-    }
+if (count($errors) > 0) { 
+$_SESSION["form_errors"] = $errors; 
+$_SESSION["old_input"] = $oldInput; 
+unset($_SESSION["status_validasi"]); 
+} elseif ($aksiForm === "update") { 
+// Proses UPDATE dikembangkan pada bagian G. 
+} else { 
+// Proses CREATE tetap dipertahankan 
+} 
         $minatTeks = implode(", ", $minatValid);
 
         // Menyiapkan kueri INSERT.
@@ -188,11 +188,11 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             );
 
             if (mysqli_stmt_execute($stmt)) {
-                $_SESSION["status_validasi"] = "Data kontak berhasil disimpan.";
+                $_SESSION["status_validasi"] = [ "Data kontak berhasil disimpan."];
                 unset($_SESSION["form_errors"]);
                 unset($_SESSION["old_input"]);
             } else {
-                $_SESSION["form_errors"] = ["Data gagal disimpan ke database."];
+                $_SESSION["form_errors"] = ["Data gagal disimpan ke database. "];
                 $_SESSION["old_input"] = $oldInput;
             }
             mysqli_stmt_close($stmt);
@@ -200,8 +200,6 @@ if ($pesan === "" || strlen($pesan) > 300) $errors[] = "Pesan harus diisi dan ma
             $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
             $_SESSION["old_input"] = $oldInput;
         }
-    
-
     
 
 // P12: Mengambil pesan sementara dari session setelah redirect.
