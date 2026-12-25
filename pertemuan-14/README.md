@@ -391,3 +391,45 @@ Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
 **Status:** [Selesai]
 **Catatan kendala:**
 ["Tidak ada".]
+
+# F.5 Penanganan Kesalahan Validasi -
+
+Pemeriksaan kesalahan: `count($errors) > 0` -
+Session pesan kesalahan: `$_SESSION["form_errors"]` -
+Session nilai masukan: `$_SESSION["old_input"]` -
+Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])` -
+Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+**Hasil pemeriksaan aktual:**
+[Percabangan if / elseif / else sudah tersusun. Saat input tidak valid, pesan
+kesalahan dan nilai masukan tersimpan di session, dan data tidak masuk ke database.
+]
+**Status:** [Selesai]
+**Catatan kendala:**
+["Tidak ada".]
+
+## G.1 Pemeriksaan Keberadaan Record
+
+- Berkas: `index.php` - Variabel kueri: `$sqlCek` - Tabel: `tbl_kontak_nim` - Kondisi pencarian: `WHERE id = ?` - Variabel statement: `$stmtCek` - Variabel hasil pemeriksaan: `$recordAda` - Parameter: `$idUpdate`
+- Tipe parameter: `i`
+
+**Hasil pemeriksaan aktual:**
+
+[1. Kode pemeriksaan record berada di dalam cabang
+`elseif ($aksiForm === "update")`.
+2. Kueri yang digunakan adalah
+`SELECT id FROM tbl_kontak_2622500021 WHERE id = ?`.
+3. Nilai primary key tidak digabungkan langsung ke dalam SQL,
+tetapi menggunakan placeholder `?`.
+4. Parameter yang diikat adalah `$idUpdate` dengan tipe `i` (integer)
+melalui `mysqli_stmt_bind_param($stmtCek, "i", $idUpdate)`.
+5. `$recordAda` bernilai awal `false` dan hanya menjadi `true`
+jika ditemukan tepat satu record.
+6. Hasil kueri dibebaskan dengan `mysqli_free_result()` dan statement
+ditutup dengan `mysqli_stmt_close()`.
+7. Cabang CREATE tetap dipertahankan.]
+
+**Status:** [Selesai]
+
+**Catatan kendala:**
+
+[ "Tidak ada".]
