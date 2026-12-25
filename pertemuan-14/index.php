@@ -278,6 +278,9 @@ unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 
+// P14 
+unset($_SESSION["blokir_form"]); 
+
 // P13: Menentukan mode formulir dan status record
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
