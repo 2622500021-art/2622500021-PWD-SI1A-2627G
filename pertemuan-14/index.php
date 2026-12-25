@@ -334,7 +334,11 @@ unset($_SESSION["blokir_form"]);
 
 // P13: Menentukan mode formulir dan status record
 $modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+
+// P14:  Modif penentuan sumber nilai awal formulir. 
 $nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
+
 
 // P14: Modif mengubah data minat dari database menjadi larik. 
 $minatForm = ($recordDitemukan && !$hasOldInput) 
@@ -360,7 +364,7 @@ $statusSemester = ($semesterValid && $statusAktif) ? "Sesuai rentang" : "Perlu d
 
 // Bagian 3: Percabangan if-elseif-else
 if ($semester < 3) {
-    $keteranganSemester = "Semester awal";
+    $keteranganSemester = "Sem ester awal";
 } elseif ($semester <= 6) {
     $keteranganSemester = "Semester menengah";
 } else {
@@ -381,7 +385,7 @@ switch ($programStudi) {
         $fokusProgramStudi = "Belum ditentukan";
 }
 
-// P7: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
+// P9: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 ?>
 <!doctype html>

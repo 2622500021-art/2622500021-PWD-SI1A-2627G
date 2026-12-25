@@ -433,3 +433,286 @@ ditutup dengan `mysqli_stmt_close()`.
 **Catatan kendala:**
 
 [ "Tidak ada".]
+
+# G.2 Penyusunan Kueri UPDATE
+
+- Nama tabel: `tbl_kontak_nim` - Variabel kueri: `$sqlUpdate` - Jumlah atribut yang diperbarui: 8 - Kondisi record: `WHERE id = ?` - Penggabungan pilihan minat: `implode(", ", $minatValid)`
+
+**Hasil pemeriksaan aktual:**
+
+[Kueri UPDATE pada variabel $sqlUpdate hanya menggunakan satu tabel, yaitu tbl_kontak_2622500021. Atribut yang diperbarui berjumlah delapan: nama, email, semester, tanggal, jenis_pesan, minat, prodi, dan pesan. Kolom id tidak ikut diubah dan digunakan sebagai kondisi WHERE id = ?. Kueri memiliki sembilan placeholder (?), terdiri atas delapan nilai data dan satu id. Variabel $minat dibentuk dengan implode(", ", $minatValid) sebelum kueri disusun, di dalam blok else, sehingga hanya diproses jika record ditemukan. Pada tahap ini kueri baru disusun dan belum dijalankan..]
+
+**Status:** [Selesai]
+
+## G.3 Persiapan Kueri UPDATE
+
+- Fungsi: `mysqli_prepare()` - Koneksi: `$koneksi` - Kueri: `$sqlUpdate` - Variabel statement: `$stmtUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+[Fungsi mysqli_prepare() ditempatkan tepat setelah deklarasi $sqlUpdate, dengan $koneksi sebagai koneksi database dan $sqlUpdate sebagai kueri yang disiapkan. Hasil persiapan disimpan pada variabel $stmtUpdate, yang selanjutnya digunakan untuk pengikatan parameter, eksekusi kueri, dan penutupan statement. Urutan kodenya sudah sesuai, yaitu kueri disusun terlebih dahulu, kemudian disiapkan sebelum mysqli_stmt_bind_param() dan mysqli_stmt_execute() dipanggil. Pemeriksaan pada tahap ini terbatas pada struktur kode dan belum menguji keberhasilan persiapan kueri pada database.]
+
+**Status:** [Selesai]
+
+## G.4 Pengikatan Parameter UPDATE
+
+- Fungsi: `mysqli_stmt_bind_param()` - Statement: `$stmtUpdate` - String tipe: `ssisssssi` - Jumlah parameter: 9 - Primary key: `$idUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+[Kueri $sqlUpdate memiliki sembilan placeholder (?), yaitu delapan untuk atribut data dan satu untuk kondisi WHERE id = ?. Jumlah tersebut sesuai dengan sembilan variabel yang diikat melalui mysqli_stmt_bind_param() pada $stmtUpdate. Urutan variabelnya, yaitu $nama, $email, $semesterValid, $tanggal, $jenisPesan, $minat, $prodi, $pesan, dan $idUpdate, sudah sama dengan urutan placeholder pada kueri. String tipe ssisssssi terdiri atas sembilan karakter, dengan $semesterValid dan $idUpdate bertipe integer (i), sedangkan tujuh variabel lainnya bertipe string (s). Variabel $tanggal diikat sebagai string karena nilai tanggal dikirim dalam bentuk teks. Pengikatan parameter dilakukan di dalam kondisi if ($stmtUpdate), sehingga hanya dijalankan jika statement berhasil disiapkan.]
+
+**Status:** [Selesai/Belum selesai]
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Fungsi eksekusi: `mysqli_stmt_execute()` - Statement: `$stmtUpdate` - Pesan keberhasilan: `$_SESSION["status_validasi"]` - Pesan kegagalan: `$_SESSION["form_errors"]` - Pemertahanan nilai masukan: `$_SESSION["old_input"]` - Penutupan statement: `mysqli_stmt_close()`
+
+**Hasil pemeriksaan aktual:**
+
+[Pemanggilan mysqli_stmt_execute($stmtUpdate) ditempatkan setelah mysqli_stmt_bind_param() dan masih berada di dalam kondisi if ($stmtUpdate), sehingga kueri hanya dijalankan jika statement berhasil disiapkan dan parameternya sudah diikat. Hasil eksekusi diperiksa menggunakan percabangan if-else. Jika eksekusi berhasil, pesan keberhasilan disimpan pada $_SESSION["status_validasi"], sedangkan $_SESSION["form_errors"] dan $_SESSION["old_input"] dihapus menggunakan unset(). Jika eksekusi gagal, pesan kesalahan disimpan pada $_SESSION["form_errors"] dan nilai masukan dipertahankan melalui $_SESSION["old_input"]. Setelah percabangan selesai, statement ditutup menggunakan mysqli_stmt_close($stmtUpdate). Pemeriksaan pada tahap ini terbatas pada struktur kode, sedangkan keberhasilan UPDATE pada database akan diuji setelah seluruh alur pemrosesan dan redirect selesai dikembangkan.]
+
+**Status:** [Selesai/Belum selesai]
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+**Hasil pemeriksaan kode:** -
+UPDATE dilakukan pada bagian K setelah alur PRG
+Record tidak ditemukan atau tidak dapat diperiksa: [Ditangani/Belum ditangani] -
+Kueri UPDATE gagal disiapkan: [Ditangani/Belum ditangani] -
+Eksekusi UPDATE gagal: [Ditangani/Belum ditangani] -
+Eksekusi UPDATE berhasil: [Ditangani/Belum ditangani] -
+Nilai masukan dipertahankan ketika gagal: [Ya] -
+Statement ditutup: [Ya] -
+Kode CREATE P13 tetap dipertahankan: [Ya]
+**Catatan hasil pemeriksaan:**
+[Formulir tambah dan edit mengirim data menggunakan method="post", dan pemrosesan POST diletakkan sebelum bagian HTML ditampilkan sehingga header("Location: ...") masih dapat dijalankan. Dalam pola PRG, setelah permintaan POST selesai diproses, pesan keberhasilan atau kesalahan disimpan pada session, peramban diarahkan menggunakan header(), lalu pemrosesan dihentikan dengan exit. Halaman tujuan kemudian dibuka dengan metode GET dan menampilkan pesan dari session. Dengan alur ini, memuat ulang halaman tidak langsung mengirim ulang data POST. Tidak ada kode yang ditambahkan pada tahap ini.]
+
+**Status:**
+[Selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+# H.1 Memahami Pola PRG
+
+README.md:
+edit -
+Metode pengiriman formulir: POST -
+Metode setelah redirect: GET -
+Fungsi redirect: `header()` -
+Penghentian pemrosesan: `exit` -
+Penyimpanan pesan sementara: Session
+**Hasil pemeriksaan aktual:**
+[Tuliskan hasil pemeriksaan alur POST, redirect, dan GET pada kode.]
+**Status:**
+[Selesai/Belum selesai]
+
+- Variabel pemeriksaan: `$updateGagal` - Kondisi: Aksi `update` dan terdapat pesan kesalahan. - Tujuan ketika UPDATE gagal: `index.php?id={id}#contact` - Tujuan ketika UPDATE berhasil: `index.php#contact` - Fungsi redirect: `header()` - Penghentian pemrosesan: `exit`
+
+**Hasil pemeriksaan aktual:**
+
+[Tuliskan hasil pemeriksaan kondisi dan tujuan redirect pada kode.]
+
+**Status:** [Selesai/Belum selesai]
+
+**Catatan kendala:**
+
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+# H.3 Pemertahanan Konteks Edit
+
+id .
+id yang sama.
+**Hasil pemeriksaan kode:** -
+Kondisi kegagalan UPDATE: [Sesuai/Belum sesuai] -
+Primary key disertakan pada tujuan redirect ketika gagal: [Ya/Tidak] -
+Tujuan redirect ketika gagal: `index.php?id={id}#contact` -
+Tujuan redirect ketika berhasil: `index.php#contact`
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap kondisi redirect.]
+**Status:**
+[Selesai/Belum selesai]
+
+# H.4 Penampilan Flash Message
+
+berisi data. -
+Variabel pesan kesalahan: `$errors` -
+Variabel pesan keberhasilan: `$statusValidasi` -
+Tampilan pesan kesalahan: `form
+feedback
+error` -
+Tampilan pesan keberhasilan: `form
+feedback-- 
+Fungsi penanganan keluaran: `bersihkan()` 
+success`
+**Hasil pemeriksaan aktual:** -
+Pesan kesalahan: [Tersedia/Belum tersedia] -
+Pesan keberhasilan: [Tersedia/Belum tersedia] -
+Posisi pesan: [Sebelum formulir/Salah posisi]
+**Status:**
+[Selesai/Belum selesai]
+
+## H.5 Pengelolaan Flash Message dan Session
+
+**Hasil pemeriksaan aktual:** -
+$blokirForm
+diambil
+dan variabel tersebut tetap tersedia untuk digunakan pada bagian
+Pengambilan `form_errors`: [Sesuai/Belum sesuai] -
+Pengambilan `status_validasi`: [Sesuai/Belum sesuai] -
+Pengambilan `old_input`: [Sesuai/Belum sesuai] -
+Pemeriksaan `hasOldInput`: [Sesuai/Belum sesuai] -
+Pengambilan `blokir_form`: [Sesuai/Belum sesuai] -
+Penghapusan session setelah diambil: [Sesuai/Belum sesuai]
+**Status:**
+[Selesai/Belum selesai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+
+$oldInput disimpan ke
+pertemuan
+14
+\
+README.md.
+**Hasil pemeriksaan kode:**
+
+- Record tidak ditemukan: [Tersedia/Tidak tersedia] -
+  Kueri UPDATE gagal disiapkan: [Tersedia/Tidak tersedia] -
+  Eksekusi UPDATE gagal: [Tersedia/Tidak tersedia]
+  **Catatan hasil pemeriksaan:**
+  [Tuliskan hasil pemeriksaan aktual terhadap penyimpanan $oldInput ke dalam session.]
+  **Status pemeriksaan:**
+  [Sesuai/Belum sesuai]
+  **Catatan kendala:**
+  [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## I.2 Pengambilan Nilai Masukan dari Session
+
+**Hasil pemeriksaan kode:** -
+Pengambilan `$oldInput`: [Sesuai/Belum sesuai] -
+Deklarasi `$hasOldInput`: [Sesuai/Belum sesuai] -
+Penghapusan `$_SESSION["old_input"]`: [Sesuai/Belum sesuai] -
+Urutan penempatan kode: [Sesuai/Belum sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual.]
+**Status pemeriksaan:**
+[Sesuai/Belum sesuai]
+**Catatan kendala:**
+
+## I.3 Penentuan Sumber Nilai Formulir
+
+**Hasil pemeriksaan kode:** -
+`$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input:
+[Sesuai/Belum sesuai] -
+`$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: [Sesuai/Belum sesuai] -
+`$minatForm` menggunakan sumber nilai yang sesuai: [Sesuai/Belum sesuai]
+**Catatan hasil pemeriksaan:**
+[Tuliskan hasil pemeriksaan aktual terhadap penentuan sumber nilai formulir.]
+**Status pemeriksaan:**
+[Sesuai/Belum sesuai]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+**Data record yang diuji:** -
+ID record: [Isi ID record] -
+Nama: [Isi nama record]
+**Hasil pengujian:**
+| Elemen formulir  
+| Hasil tampilan  
+|
+| --------------------
+| ---------------------
+|
+| Nama  
+| [Sesuai/Tidak sesuai] |
+| Email  
+| [Sesuai/Tidak sesuai] |
+| Semester  
+| [Sesuai/Tidak sesuai] |
+| Tanggal  
+| [Sesuai/Tidak sesuai] |
+| Radio jenis pesan  
+| [Sesuai/Tidak sesuai] |
+| Checkbox minat  
+| [Sesuai/Tidak sesuai] |
+| Select program studi | [Sesuai/Tidak sesuai] |
+| Pesan  
+| [Sesuai/Tidak sesuai] |
+**Catatan hasil pengujian:**
+[Tuliskan hasil aktual. Jelaskan apakah nilai masukan yang dikirim sebelum validasi gagal berhasil
+ditampilkan kembali.]
+**Status pengujian:**
+[Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+
+**Hasil pengujian primary key tidak valid:** -
+ID yang diuji: [Isi nilai ID] -
+Pesan kesalahan: [Ditampilkan/Tidak ditampilkan] -
+Formulir: [Diblokir/Tidak diblokir]
+**Hasil pengujian record tidak ditemukan:** -
+ID yang diuji: [Isi ID positif yang tidak memiliki record] -
+Pesan kesalahan: [Ditampilkan/Tidak ditampilkan] -
+Formulir edit: [Ditampilkan/Tidak ditampilkan] -
+Tombol Simpan Perubahan: [Ditampilkan/Tidak ditampilkan]
+**Catatan hasil pengujian:**
+[Tuliskan hasil aktual untuk kedua kondisi pengujian.]
+**Status pengujian:**
+[Berhasil/Belum berhasil]
+**Catatan kendala:**
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+
+**Hasil pemeriksaan record ditemukan:** -
+Data awal formulir: [Ditampilkan/Tidak ditampilkan] -
+Tombol Simpan Perubahan: [Ditampilkan/Tidak ditampilkan] -
+Tautan Batal: [Ditampilkan/Tidak ditampilkan]
+**Hasil pemeriksaan record tidak ditemukan:** -
+Pesan data tidak ditemukan: [Ditampilkan/Tidak ditampilkan] -
+Tombol pengiriman formulir: [Tidak ditampilkan/Masih ditampilkan]
+**Hasil pemeriksaan mode tambah:** -
+Tombol Kirim: [Ditampilkan/Tidak ditampilkan] -
+Tombol Batal: [Ditampilkan/Tidak ditampilkan]
+**Catatan hasil pengujian:**
+[Tuliskan hasil pengujian aktual.]
+**Status:**
+[Selesai/Belum selesai]
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir -
+
+Kondisi penampilan: `if (!$blokirForm)` -
+Pengujian kondisi normal: Formulir ditampilkan -
+Pengujian sementara `$blokirForm = true`: [Formulir disembunyikan/Tidak]
+
+- Setelah perintah sementara dihapus: [Formulir ditampilkan/Tidak] -
+  Perintah pengujian sementara: Sudah dihapus
+  **Catatan hasil pengujian:**
+  [Tuliskan hasil pemeriksaan aktual.]
+  **Status:** [Selesai/Belum selesai]
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+
+**Data record yang diuji:**
+
+- ID record: [Isi ID record] - Nama sebelum UPDATE: [Isi nama awal] - Nama setelah UPDATE: [Isi nama hasil perubahan]
+
+**Hasil pengujian:**
+
+- Proses UPDATE: [Berhasil/Belum berhasil] - Pesan keberhasilan: [Ditampilkan/Tidak ditampilkan] - Data terbaru pada READ: [Ditampilkan/Tidak ditampilkan] - Kesesuaian data hasil READ: [Sesuai/Tidak sesuai]
+
+**Catatan hasil pengujian:**
+
+[Tuliskan hasil aktual dan atribut yang berhasil diperbarui.]
+
+**Status:** [Berhasil/Belum berhasil]
+
+**Catatan kendala:**
+
+[Tuliskan kendala yang ditemukan atau "Tidak ada".]
