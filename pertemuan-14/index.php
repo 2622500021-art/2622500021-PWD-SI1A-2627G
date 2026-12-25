@@ -225,56 +225,7 @@ if (!$recordAda) {
                 );
 
 // Menjalankan kueri UPDATE.
-            if (mysqli_stmt_execute($stmt)) {
-                $_SESSION["status_validasi"] = [ "Perubahan data kontak berhasil disimpan."];
-                unset($_SESSION["form_errors"]); ($_SESSION["old_input"]);
-            } else {
-                $_SESSION["form_errors"] = ["Data gagal disimpan ke database. "];
-                $_SESSION["old_input"] = $oldInput;
-            }
-            mysqli_stmt_close($stmt);
-        } else {
-            $_SESSION["form_errors"] = ["Kueri penyimpanan data gagal disiapkan."];
-            $_SESSION["old_input"] = $oldInput;
-            unset($_SESSION["status_validasi"]);
-        }
-}
-
-//P14: PRG; Pertahankan konteks edit jika proses UPDATE gagal.
-$updateGagal = ($aksiForm === "update" &&  count($_SESSION["form_errors"] ?? []) > 0); 
- 
-  $tujuan = $updateGagal 
-    ? "index.php?id=" . $idUpdate . "#contact" 
-    : "index.php#contact"; 
- 
-  header("Location: " . $tujuan); 
-  exit; 
-} 
-
-} else {
-        // Proses CREATE tetap dipertahankan.
-        $minat = implode(", ", $minatValid);
-      $sqlInsert = "INSERT INTO tbl_kontak_2622500033
-                (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
-      $stmt = mysqli_prepare($koneksi, $sqlInsert);
-
-      if ($stmt) {
-        mysqli_stmt_bind_param(
-        $stmt,
-        "ssisssss",
-        $nama,
-        $email,
-        $semesterValid,
-        $tanggal,
-        $jenisPesan,
-        $minat,
-        $prodi,
-        $pesan
-        );
-
-        if (mysqli_stmt_execute($stmt)) {
+     if (mysqli_stmt_execute($stmt)) {
           $_SESSION["status_validasi"] =
             "Data berhasil disimpan ke database.";
 
@@ -301,21 +252,26 @@ $updateGagal = ($aksiForm === "update" &&  count($_SESSION["form_errors"] ?? [])
       }
     }
 
-    // P14: PRG; pertahankan konteks edit jika proses UPDATE gagal.
-    $updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);
-
-    $tujuan = $updateGagal
-        ? "index.php?id=" . $idUpdate . "#contact"
-        : "index.php#contact";
-
+//P14: PRG; Pertahankan konteks edit jika proses UPDATE gagal.
+$updateGagal = ($aksiForm === "update" &&  count($_SESSION["form_errors"] ?? []) > 0); 
+ 
+  $tujuan = $updateGagal 
+    ? "index.php?id=" . $idUpdate . "#contact" 
+    : "index.php#contact"; 
+ 
     // Mengarahkan kembali browser ke halaman GET.
-    header("Location: " . $tujuan);
-    exit;
+  header("Location: " . $tujuan); 
+  exit; 
+} 
 
 // P12: Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? null;
 $oldInput = $_SESSION["old_input"] ?? [];
+$hasOldInput = isset($_SESSION["old_input"]);
+
+//P14
+blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // P12: Menghapus pesan sementara agar hanya tampil satu kali.
 unset($_SESSION["form_errors"]);
