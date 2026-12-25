@@ -13,7 +13,7 @@ $hasil = mysqli_query($koneksi, $sql);
 
 // P11: Memeriksa keberhasilan kueri SELECT.
 if (!$hasil) {
-    die("Kueri gagal dijalankan.")
+    die("Kueri gagal dijalankan.");
 }
 
 // P11: Mengambil hasil kueri sebagai larik asosiatif.
@@ -30,6 +30,7 @@ echo "</pre>";*/
 // P13: Menerima dan memvalidasi ID record melalui GET.
 $pesanEdit = "";
 $dataEdit = null;
+$idInput = "";
 
 
 if (isset($_GET["id"])) {
@@ -84,6 +85,8 @@ if ($idValid === false) {
 
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
+
+$aksiForm = "";
 //P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 // P14 
@@ -96,21 +99,24 @@ $_SESSION["blokir_form"] = true;
 header("Location: index.php#contact"); 
 exit; 
 } 
-
+}
 
 // P14: Memvalidasi primary key sebelum proses UPDATE. 
 if ($aksiForm === "update") { 
 $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : ""; 
 $idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]); 
+
 if ($idUpdate === false) { 
 $_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."]; 
 $_SESSION["old_input"] = []; 
 $_SESSION["blokir_form"] = true; 
+
 header("Location: index.php#contact"); 
 exit; 
     } 
 } 
 
+// Mengambil data teks dari formulir tambah maupun edit
 $nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : ""; 
 $email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : ""; 
 $semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : ""; 
@@ -121,7 +127,7 @@ $pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
     // Mengambil data checkbox.
    $minatInput = $_POST["minat"] ?? []; 
-$minatValid = []; 
+   $minatValid = []; 
 
 if (is_array($minatInput)) { 
   foreach ($minatInput as $pilihan) { 
@@ -227,6 +233,51 @@ if (!$recordAda) {
 // Menjalankan kueri UPDATE.
      if (mysqli_stmt_execute($stmt)) {
           $_SESSION["status_validasi"] =
+            "Perubahan data berhasil disimpan.";
+          unset($_SESSION["form_errors"]);
+          unset($_SESSION["old_input"]);
+        } else {
+          $_SESSION["form_errors"] = [
+            "Perubahan data gagal disimpan ke database."
+          ];
+          $_SESSION["old_input"] = $oldInput;
+          unset($_SESSION["status_validasi"]);
+        }
+
+        mysqli_stmt_close($stmtUpdate);
+      } else {
+        $_SESSION["form_errors"] = [
+          "Kueri UPDATE gagal disiapkan."
+        ];
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+      }
+    }
+} else {
+        // Proses CREATE tetap dipertahankan.
+        $minat = implode(", ", $minatValid);
+      $sqlInsert = "INSERT INTO tbl_kontak_2622500021
+                (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+      $stmt = mysqli_prepare($koneksi, $sqlInsert);
+
+      if ($stmt) {
+        mysqli_stmt_bind_param(
+        $stmt,
+        "ssisssss",
+        $nama,
+        $email,
+        $semesterValid,
+        $tanggal,
+        $jenisPesan,
+        $minat,
+        $prodi,
+        $pesan
+        );
+
+        if (mysqli_stmt_execute($stmt)) {
+          $_SESSION["status_validasi"] =
             "Data berhasil disimpan ke database.";
 
           unset($_SESSION["form_errors"]);
@@ -250,8 +301,8 @@ if (!$recordAda) {
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
       }
-    }
-
+    
+    
 //P14: PRG; Pertahankan konteks edit jika proses UPDATE gagal.
 $updateGagal = ($aksiForm === "update" &&  count($_SESSION["form_errors"] ?? []) > 0); 
  
@@ -271,7 +322,7 @@ $oldInput = $_SESSION["old_input"] ?? [];
 $hasOldInput = isset($_SESSION["old_input"]);
 
 //P14
-blokirForm = $_SESSION["blokir_form"] ?? false;
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // P12: Menghapus pesan sementara agar hanya tampil satu kali.
 unset($_SESSION["form_errors"]);
@@ -285,8 +336,8 @@ unset($_SESSION["blokir_form"]);
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
 
-// Mengubah data minat dari database menjadi larik
-$nilaiForm = $recordDitemukan
+/ Mengubah data minat dari database menjadi larik
+/$nilaiForm = $recordDitemukan
 ?array_map('trim', explode(", ", $dataEdit["minat"]))
 :($oldInput["minat"] ?? []);
 
