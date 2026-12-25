@@ -189,7 +189,7 @@ $_SESSION["old_input"] = $oldInput;
 unset($_SESSION["status_validasi"]); 
 } elseif ($aksiForm === "update") { 
     // Memastikan primary key valid benar-benar merujuk ke record yang ada.
-$sqlCek = "SELECT id FROM tbl_kontak_nim WHERE id = ?"; 
+$sqlCek = "SELECT id FROM tbl_kontak_2622500021 WHERE id = ?"; 
 $stmtCek = mysqli_prepare($koneksi, $sqlCek); 
 $recordAda = false; 
  
@@ -211,7 +211,7 @@ if (!$recordAda) {
   $_SESSION["old_input"] = $oldInput; 
 } else { 
   $minat = implode(", ", $minatValid); 
-    $sqlUpdate = "UPDATE tbl_kontak_nim SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
+    $sqlUpdate = "UPDATE tbl_kontak_2622500021 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"; 
     $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 
     if ($stmtUpdate) {
@@ -231,7 +231,7 @@ if (!$recordAda) {
                 );
 
 // Menjalankan kueri UPDATE.
-     if (mysqli_stmt_execute($stmt)) {
+     if (mysqli_stmt_execute($stmtUpdate)) {
           $_SESSION["status_validasi"] =
             "Perubahan data berhasil disimpan.";
           unset($_SESSION["form_errors"]);
@@ -345,6 +345,8 @@ $minatForm = ($recordDitemukan && !$hasOldInput)
 ? array_map("trim", explode(",", $dataEdit["minat"])) 
 : ($oldInput["minat"] ?? []); 
 
+
+
 // P6: PHP dasar dan Pemrograman sisi peladen
 $nim = "2622500021";
 $namaMahasiswa = "Liristiari";
@@ -354,6 +356,7 @@ $semester = 1;
 $ipk = 4.00;
 $statusAktif = true;
 $catatanTambahan = null;
+
 
 
 // Bagian 2: Operator
@@ -387,6 +390,10 @@ switch ($programStudi) {
 
 // P9: Larik terindeks untuk menyimpan teknologi web yang dipelajari.
 $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
+
+// Pesan kesalahan
+$pesanKesalahan = $pesanKesalahan ?? '';
+
 ?>
 <!doctype html>
 <html lang="id">
