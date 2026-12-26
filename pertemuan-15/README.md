@@ -43,6 +43,18 @@ tabel tidak termasuk dalam pembahasan P15.
 
 **Catatan kendala:** [Tuliskan kendala yang ditemukan atau "Tidak ada".]
 
+## B.1 Pemeriksaan Artefak P14
+
+- Direktori sumber: `pertemuan-14/` - Status aplikasi: [Dapat dijalankan/Tidak dapat dijalankan] - Fitur READ: [Data berhasil ditampilkan/Tidak berhasil ditampilkan] - Fitur CREATE: [Berhasil/Tidak berhasil] - Fitur UPDATE: [Berhasil/Tidak berhasil] - Fitur DELETE: Belum tersedia pada baseline P14.
+
+**Catatan hasil pemeriksaan:**
+
+[Tuliskan hasil pemeriksaan aktual aplikasi P14.]
+
+**Status pemeriksaan:** [Berhasil/Belum berhasil]
+
+**Catatan kendala:** [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
 ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
 
 **Lokasi direktori proyek:**
@@ -87,3 +99,7 @@ tabel tidak termasuk dalam pembahasan P15.
 **Status pemeriksaan:** [Berhasil/Belum berhasil]
 
 **Catatan kendala:** [Tuliskan kendala yang ditemukan atau "Tidak ada".]
+
+### Tahap C – Memahami Konsep dan Alur Operasi DELETE
+
+- Operasi: DELETE berdasarkan primary key (`id`). - Metode pengiriman: POST setelah konfirmasi pengguna. - Pemrosesan: Validasi primary key dan MySQLi Prepared Statement.
