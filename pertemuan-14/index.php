@@ -98,9 +98,7 @@ $_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data
 $_SESSION["blokir_form"] = true; 
 header("Location: index.php#contact"); 
 exit; 
-} 
 }
-
 // P14: Memvalidasi primary key sebelum proses UPDATE. 
 if ($aksiForm === "update") { 
 $idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : ""; 
@@ -139,6 +137,7 @@ if (is_array($minatInput)) {
 $minatValid = array_values(array_unique($minatValid)); 
 
     // Validasi sisi peladen (diperbarui di P14). 
+    
     if (strlen($nama) < 3 || strlen($nama) > 50) {
         $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
     }
@@ -303,6 +302,8 @@ if (!$recordAda) {
       }
     
     
+}
+
 //P14: PRG; Pertahankan konteks edit jika proses UPDATE gagal.
 $updateGagal = ($aksiForm === "update" &&  count($_SESSION["form_errors"] ?? []) > 0); 
  
