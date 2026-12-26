@@ -102,4 +102,18 @@ tabel tidak termasuk dalam pembahasan P15.
 
 ### Tahap C – Memahami Konsep dan Alur Operasi DELETE
 
-- Operasi: DELETE berdasarkan primary key (`id`). - Metode pengiriman: POST setelah konfirmasi pengguna. - Pemrosesan: Validasi primary key dan MySQLi Prepared Statement.
+- Operasi: DELETE berdasarkan primary key (`id`).
+- Metode pengiriman: POST setelah konfirmasi pengguna.
+- Pemrosesan: Validasi primary key dan MySQLi Prepared Statement.
+- Penanganan hasil: PRG dan flash message berbasis session.
+- Tujuan penghapusan: Satu record pada tabel `tbl_kontak_nim`.
+- Perubahan kode: Belum dilakukan pada tahap ini.
+- Status: Alur operasi DELETE telah dipahami.
+
+### D.1 Menambahkan Aksi DELETE
+
+- Berkas: `index.php` - Lokasi: Pemeriksaan daftar aksi formulir POST. - Aksi yang diizinkan: `tambah`, `update`, dan `hapus`. - Status: Selesai.
+
+### D.2 Validasi Primary Key DELETE
+
+- Berkas: `index.php` - Variabel: `$idInput` dan `$idHapus`. - Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`. - Status: Kode validasi telah ditambahkan. - Pengujian fungsional: Dilakukan pada tahap G.
