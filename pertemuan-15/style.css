@@ -310,3 +310,26 @@ footer p {
 .nav-toggle {
   display: none;
 }
+
+/* Penambahan P15 */
+#hasilKontak a[href*="?id="],
+#hasilKontak button {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#hasilKontak a[href*="?id="] {
+  background-color: #f59e0b; /* Edit: orange */
+}
+
+#hasilKontak button {
+  background-color: #dc2626; /* Delete: merah */
+}
