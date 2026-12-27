@@ -1,8 +1,8 @@
 <?php
+session_start(); #P12
 const NAMA_MATA_KULIAH = "Pemrograman Web Dinamis";
 const PROFIL_GITHUB = "Liristiari";
 
-session_start(); #P12
 require_once("fungsi.php");
 require_once("koneksi.php"); #P12
 
@@ -110,7 +110,7 @@ if ($aksiForm === "hapus") {
     $_SESSION["form_errors"] = ["ID data tidak valid. Penghapusan tidak dapat dilakukan."];
     unset($_SESSION["status_validasi"], $_SESSION["old_input"]); 
   } else { 
-   $sqlDelete = "DELETE FROM tbl_kontak_nim WHERE id = ?"; 
+   $sqlDelete = "DELETE FROM tbl_kontak_2622500021 WHERE id = ?"; 
 $stmtDelete = mysqli_prepare($koneksi, $sqlDelete); 
  
 if (!$stmtDelete) { 
@@ -665,10 +665,21 @@ bersihkan(NAMA_MATA_KULIAH); ?></strong> pada tahun akademik <?= bersihkan($tahu
 
                                         <section>
 
-                                            <!-- Data kontak ditampilkan di sini. -->
+                                
+                                             <!-- P13/P15-->
+                                              <div class="aksi-data"> 
+                                              <a class="btn-edit" href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a> 
+ 
+                                                <form action="index.php" method="post" 
+                                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?');"> 
+                                                <input type="hidden" name="aksi" value="hapus" /> 
+                                                <input type="hidden" name="id" value="<?= bersihkan($data["id"]); ?>" /> 
+                                                <button class="btn-delete" type="submit">Delete</button> 
+                                                </form> 
+                                                </div> 
+                                                 <!-- Data kontak ditampilkan di sini. -->
                                              <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
-                                             <!-- P13 -->
-                                              <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
+                                               <!-- P13 -->
                                              <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
                                              <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
                                              <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
